@@ -732,23 +732,35 @@ app.get("/api/member/documents", requireAuth, requireActive, async (req, res) =>
    DÉCONNEXION
 ========================================= */
 
-app.post("/api/auth/logout", requireAuth, (req, res) => {
+
+app.post("/api/auth/logout", (req, res) => {
+  const finishLogout = () => {
+    res.clearCookie("wincash.sid", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: isProduction,
+      path: "/"
+    });
+
+    return res.json({ ok: true });
+  };
+
+  if (!req.session) {
+    return finishLogout();
+  }
+
   req.session.destroy(err => {
     if (err) {
+      console.error("Logout error:", err.message);
       return res.status(500).json({
         error: "Déconnexion impossible."
       });
     }
 
-    res.clearCookie("wincash.sid", {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: isProduction
-    });
-
-    res.json({ ok: true });
+    return finishLogout();
   });
 });
+
 
 /* =========================================
    INSTALLATION DES MODULES
