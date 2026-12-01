@@ -39,7 +39,43 @@ height:58px;
 object-fit:contain;
 border-radius:50%;
 }
-.wrap{max-width:1200px;margin:22px auto;padding:0 15px}
+
+.africa-flags{
+  width:100%;
+  max-width:520px;
+  overflow:hidden;
+  margin-top:8px;
+  padding:5px 0;
+  perspective:500px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
+.africa-flags-track{
+  display:flex;
+  width:max-content;
+  animation:africaScroll 40s linear infinite;
+  will-change:transform;
+}
+.africa-flags-track span{
+  display:block;
+  flex:none;
+  white-space:nowrap;
+  padding-right:14px;
+  font-size:19px;
+  line-height:1.7;
+  text-shadow:0 3px 5px #000;
+  filter:drop-shadow(0 3px 2px #000);
+}
+@keyframes africaScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:700px){
+  .africa-flags{max-width:360px}
+  .africa-flags-track span{font-size:17px}
+}
+  
+  .wrap{max-width:1200px;margin:22px auto;padding:0 15px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:15px}
 .auth{max-width:520px;margin:35px auto}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
@@ -75,13 +111,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 <div class="brand-lockup">
 <img src="/win-cash-logo.png" alt="WIN CASH Logo" class="site-logo">
 <div>
-<div class="brand">WIN CASH<small>INVESTMENT</small></div>
-<div class="muted">Votre ambition, notre priorité !</div>
-</div>
-</div>
-<strong id="headerMember">Membre</strong>
-</header>
 
+<div class="brand">WIN CASH<small>BUSINESS &amp; OPPORTUNITÉS</small></div>
+<div class="muted">Votre ambition, notre priorité !</div>
+
+<div class="africa-flags" aria-label="Drapeaux des pays africains">
+  <div class="africa-flags-track">
+    <span>🇩🇿 🇦🇴 🇧🇯 🇧🇼 🇧🇫 🇧🇮 🇨🇻 🇨🇲 🇨🇫 🇹🇩 🇰🇲 🇨🇬 🇨🇮 🇩🇯 🇨🇩 🇪🇬 🇬🇶 🇪🇷 🇸🇿 🇪🇹 🇬🇦 🇬🇲 🇬🇭 🇬🇳 🇬🇼 🇰🇪 🇱🇸 🇱🇷 🇱🇾 🇲🇬 🇲🇼 🇲🇱 🇲🇷 🇲🇺 🇲🇦 🇲🇿 🇳🇦 🇳🇪 🇳🇬 🇷🇼 🇸🇹 🇸🇳 🇸🇨 🇸🇱 🇸🇴 🇿🇦 🇸🇸 🇸🇩 🇹🇿 🇹🇬 🇹🇳 🇺🇬 🇿🇲 🇿🇼 🇪🇭</span>
+    <span aria-hidden="true">🇩🇿 🇦🇴 🇧🇯 🇧🇼 🇧🇫 🇧🇮 🇨🇻 🇨🇲 🇨🇫 🇹🇩 🇰🇲 🇨🇬 🇨🇮 🇩🇯 🇨🇩 🇪🇬 🇬🇶 🇪🇷 🇸🇿 🇪🇹 🇬🇦 🇬🇲 🇬🇭 🇬🇳 🇬🇼 🇰🇪 🇱🇸 🇱🇷 🇱🇾 🇲🇬 🇲🇼 🇲🇱 🇲🇷 🇲🇺 🇲🇦 🇲🇿 🇳🇦 🇳🇪 🇳🇬 🇷🇼 🇸🇹 🇸🇳 🇸🇨 🇸🇱 🇸🇴 🇿🇦 🇸🇸 🇸🇩 🇹🇿 🇹🇬 🇹🇳 🇺🇬 🇿🇲 🇿🇼 🇪🇭</span>
+  </div>
+</div>
+
+</div>
+</div>
+  <strong id="headerMember">Membre</strong>
+</header>
+  
 <main class="wrap">
 
 <section id="auth" class="card auth">
