@@ -160,6 +160,40 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 @media(min-width:701px){
   .quick-access{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+/* WIN CASH - carrousel d'actualités 3D */
+.news3d-section{max-width:1200px;margin:18px auto 22px;padding:0 14px}
+.news3d-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.news3d-heading h2{font-size:21px;letter-spacing:.3px;color:#173b59;margin:0}
+.news3d-heading span{font-size:11px;font-weight:800;color:#438dc5;background:#e3f0f9;padding:7px 10px;border-radius:20px}
+.news3d-stage{height:330px;position:relative;perspective:1100px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,#dcecf7 0%,#edf2f5 62%,#e5edf3 100%);display:flex;align-items:center;justify-content:center;isolation:isolate}
+.news3d-track{position:relative;width:220px;height:270px;transform-style:preserve-3d;animation:winNewsSpin 21s linear infinite}
+.news3d-stage:hover .news3d-track,.news3d-stage:focus-within .news3d-track{animation-play-state:paused}
+.news3d-card{position:absolute;inset:0;width:220px;height:270px;overflow:hidden;border-radius:17px;background:#fff;border:1px solid #d5e2eb;box-shadow:0 12px 26px #153b5a30;backface-visibility:hidden;text-decoration:none;color:#173b59;display:flex;flex-direction:column}
+.news3d-card:nth-child(1){transform:rotateY(0deg) translateZ(205px)}
+.news3d-card:nth-child(2){transform:rotateY(120deg) translateZ(205px)}
+.news3d-card:nth-child(3){transform:rotateY(240deg) translateZ(205px)}
+.news3d-card img{width:100%;height:155px;object-fit:cover;display:block;background:#dce8f0}
+.news3d-copy{padding:11px 12px;display:flex;flex:1;flex-direction:column;gap:6px}
+.news3d-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:#438dc5}
+.news3d-title{font-size:14px;font-weight:800;line-height:1.25}
+.news3d-cta{margin-top:auto;font-size:11px;color:#fff;background:#4d98d2;border-radius:8px;padding:7px 9px;align-self:flex-start;font-weight:800}
+.news3d-hint{text-align:center;color:#71899b;font-size:11px;margin:8px 0 0}
+@keyframes winNewsSpin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
+@media(max-width:700px){
+ .news3d-section{margin:12px auto 16px;padding:0 10px}
+ .news3d-heading h2{font-size:18px}
+ .news3d-stage{height:300px}
+ .news3d-track{width:196px;height:252px}
+ .news3d-card{width:196px;height:252px}
+ .news3d-card:nth-child(1){transform:rotateY(0deg) translateZ(178px)}
+ .news3d-card:nth-child(2){transform:rotateY(120deg) translateZ(178px)}
+ .news3d-card:nth-child(3){transform:rotateY(240deg) translateZ(178px)}
+ .news3d-card img{height:142px}
+ .news3d-title{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.news3d-track{animation:none;transform:rotateY(-12deg)}}
+
 </style>
 </head>
 <body>
@@ -183,6 +217,43 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 </div>
   <strong id="headerMember">Membre</strong>
 </header>
+
+<section class="news3d-section" aria-label="Actualités et vidéos WIN CASH">
+  <div class="news3d-heading">
+    <h2>ACTUALITÉS &amp; VIDÉOS</h2>
+    <span>À LA UNE</span>
+  </div>
+  <div class="news3d-stage">
+    <div class="news3d-track">
+      <a class="news3d-card" href="https://www.basketsession.com/NBA/victor-wembanyama-carton-76ers-elimines/" target="_blank" rel="noopener noreferrer">
+        <img src="https://s.hdnux.com/photos/01/63/44/77/30298074/3/rawImage.jpg" alt="Victor Wembanyama face aux Philadelphia 76ers" loading="lazy">
+        <div class="news3d-copy">
+          <span class="news3d-tag">NBA · Actualité</span>
+          <span class="news3d-title">Victor Wembanyama : le carton face aux 76ers</span>
+          <span class="news3d-cta">Lire l'article ↗</span>
+        </div>
+      </a>
+      <a class="news3d-card" href="https://www.fcbarcelona.fr/fr/football/equipe-premiere/actualites/4618367/communique-medical-de-lamine-yamal" target="_blank" rel="noopener noreferrer">
+        <img src="https://www.fcbarcelona.com/photo-resources/2026/12/02/9c9955ba-b5f6-41df-a2ab-0f6a5fbc17bb/_MGA2421.jpg?height=750&amp;width=1200" alt="Lamine Yamal avec le FC Barcelone" loading="lazy">
+        <div class="news3d-copy">
+          <span class="news3d-tag">Football · FC Barcelone</span>
+          <span class="news3d-title">Communiqué médical de Lamine Yamal</span>
+          <span class="news3d-cta">Lire l'article ↗</span>
+        </div>
+      </a>
+      <a class="news3d-card" href="https://www.youtube.com/watch?v=w4nnSDijcA0" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.youtube.com/vi/w4nnSDijcA0/hqdefault.jpg" alt="Aperçu de la vidéo YouTube" loading="lazy">
+        <div class="news3d-copy">
+          <span class="news3d-tag">Vidéo · YouTube</span>
+          <span class="news3d-title">La vidéo à découvrir</span>
+          <span class="news3d-cta">Regarder la vidéo ▶</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <p class="news3d-hint">Les actualités défilent automatiquement · Touchez une carte pour ouvrir le contenu</p>
+</section>
+
   
 <main class="wrap">
 
