@@ -358,6 +358,22 @@ CREATE TABLE IF NOT EXISTS wallet_transactions (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS roulette_reward_state (
+  user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  cycle_number INTEGER NOT NULL DEFAULT 1,
+  played_in_cycle BOOLEAN NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS roulette_reward_transactions (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  cycle_number INTEGER NOT NULL,
+  amount_xof BIGINT NOT NULL DEFAULT 500 CHECK (amount_xof = 500),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(user_id, cycle_number)
+);
+
 CREATE TABLE IF NOT EXISTS video_reward_state (
   user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   cycle_number INTEGER NOT NULL DEFAULT 1,
@@ -901,6 +917,110 @@ app.post("/api/videos/complete", requireAuth, requireActive, async (req, res) =>
     res.json({ ok: true, credited: true, amountXof: 500, message: "Vidéo terminée : 500 FCFA crédités automatiquement." });
   } catch (error) { await client.query("ROLLBACK"); console.error("Video reward error:", error.message); res.status(500).json({ error: "Le crédit de la récompense a échoué." }); }
   finally { client.release(); }
+});
+
+/* =========================================
+   ROULETTE WIN CASH — RÉCOMPENSE GARANTIE
+========================================= */
+app.get("/api/games/roulette/status", requireAuth, requireActive, async (req, res) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const uid = req.session.userId;
+    await client.query(
+      `INSERT INTO roulette_reward_state(user_id) VALUES($1)
+       ON CONFLICT(user_id) DO NOTHING`, [uid]);
+    const state = (await client.query(
+      `SELECT * FROM roulette_reward_state WHERE user_id=$1 FOR UPDATE`, [uid])).rows[0];
+    const referrals = await client.query(
+      `SELECT COUNT(*)::int AS total FROM users
+       WHERE referred_by=$1 AND activation_status='active'`, [uid]);
+    const activeReferrals = referrals.rows[0].total;
+    let current = state;
+    if (current.played_in_cycle && activeReferrals >= current.cycle_number * 5) {
+      current = (await client.query(
+        `UPDATE roulette_reward_state
+         SET cycle_number=cycle_number+1, played_in_cycle=FALSE, updated_at=NOW()
+         WHERE user_id=$1 RETURNING *`, [uid])).rows[0];
+    }
+    await client.query("COMMIT");
+    res.json({
+      cycleNumber: current.cycle_number,
+      played: current.played_in_cycle,
+      activeReferrals,
+      referralsRequired: current.cycle_number * 5,
+      canPlay: !current.played_in_cycle
+    });
+  } catch (error) {
+    await client.query("ROLLBACK");
+    console.error("Roulette status error:", error.message);
+    res.status(500).json({ error: "Impossible de charger le jeu." });
+  } finally { client.release(); }
+});
+
+app.post("/api/games/roulette/play", requireAuth, requireActive, async (req, res) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const uid = req.session.userId;
+    await client.query(
+      `INSERT INTO roulette_reward_state(user_id) VALUES($1)
+       ON CONFLICT(user_id) DO NOTHING`, [uid]);
+    let state = (await client.query(
+      `SELECT * FROM roulette_reward_state WHERE user_id=$1 FOR UPDATE`, [uid])).rows[0];
+    const referrals = await client.query(
+      `SELECT COUNT(*)::int AS total FROM users
+       WHERE referred_by=$1 AND activation_status='active'`, [uid]);
+    const activeReferrals = referrals.rows[0].total;
+
+    if (state.played_in_cycle) {
+      if (activeReferrals < state.cycle_number * 5) {
+        await client.query("ROLLBACK");
+        return res.status(403).json({
+          error: "Votre expérience de jeu est terminée ! Veuillez parrainer cinq nouveaux membres actifs pour bénéficier d'une nouvelle expérience de jeu WIN CASH.",
+          played: true,
+          activeReferrals,
+          referralsRequired: state.cycle_number * 5
+        });
+      }
+      state = (await client.query(
+        `UPDATE roulette_reward_state
+         SET cycle_number=cycle_number+1, played_in_cycle=FALSE, updated_at=NOW()
+         WHERE user_id=$1 RETURNING *`, [uid])).rows[0];
+    }
+
+    const reward = await client.query(
+      `INSERT INTO roulette_reward_transactions(user_id,cycle_number,amount_xof)
+       VALUES($1,$2,500)
+       ON CONFLICT(user_id,cycle_number) DO NOTHING RETURNING id`,
+      [uid, state.cycle_number]);
+    if (!reward.rowCount) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ error: "Cette participation a déjà été enregistrée." });
+    }
+
+    await client.query(
+      `INSERT INTO wallets(user_id,balance_xof) VALUES($1,0)
+       ON CONFLICT(user_id) DO NOTHING`, [uid]);
+    await client.query(
+      `UPDATE wallets SET balance_xof=balance_xof+500,updated_at=NOW()
+       WHERE user_id=$1`, [uid]);
+    await client.query(
+      `UPDATE roulette_reward_state SET played_in_cycle=TRUE,updated_at=NOW()
+       WHERE user_id=$1`, [uid]);
+    await client.query("COMMIT");
+    res.json({
+      ok: true,
+      won: true,
+      credited: true,
+      amountXof: 500,
+      message: "Félicitations ! Vous avez gagné 500 FCFA. Votre Solde Fortune a été crédité."
+    });
+  } catch (error) {
+    await client.query("ROLLBACK");
+    console.error("Roulette play error:", error.message);
+    res.status(500).json({ error: "Impossible d'enregistrer votre participation." });
+  } finally { client.release(); }
 });
 
 /* =========================================
