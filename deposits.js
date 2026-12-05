@@ -60,6 +60,10 @@ function isValidCheckoutUrl(value) {
 
 async function ensureDepositSchema(pool) {
   await pool.query(`
+    ALTER TABLE users
+      ADD COLUMN IF NOT EXISTS country_code VARCHAR(2),
+      ADD COLUMN IF NOT EXISTS currency VARCHAR(3);
+
     CREATE TABLE IF NOT EXISTS wallets (
       id BIGSERIAL PRIMARY KEY,
       user_id BIGINT NOT NULL UNIQUE REFERENCES users(id),
@@ -327,25 +331,71 @@ module.exports = function installDeposits(
           GNF: 44517
         };
 
-        const minimumLocalAmount =
-          minimumLocalAmounts[user.currency];
-
         if (user.activation_status !== "active") {
           return res.status(403).json({
             error: "Votre compte doit être activé."
           });
         }
 
-        if (
-          !user.country_code ||
-          !minimumLocalAmount ||
-          !Number.isFinite(amount) ||
-          amount < minimumLocalAmount
-        ) {
+        // Le pays peut être choisi au moment du dépôt si le compte
+        // a été activé manuellement et ne possède pas encore de devise.
+        const countryCode = String(
+          req.body.country || user.country_code || ""
+        ).trim().toUpperCase();
+
+        if (!/^[A-Z]{2}$/.test(countryCode)) {
           return res.status(400).json({
-            error: "Montant minimum ou devise non prise en charge."
+            error: "Veuillez sélectionner votre pays avant le dépôt."
           });
         }
+
+        const countryResponse = await sasPayRequest(
+          "/countries/",
+          { method: "GET" }
+        );
+
+        const countries = Array.isArray(countryResponse)
+          ? countryResponse
+          : countryResponse.countries || [];
+
+        const selectedCountry = countries.find(country =>
+          String(country.iso_code || "").toUpperCase() === countryCode &&
+          country.is_active === true
+        );
+
+        if (!selectedCountry) {
+          return res.status(400).json({
+            error: "Ce pays n'est pas disponible pour les paiements SASPAY."
+          });
+        }
+
+        const currency = String(
+          selectedCountry.default_currency || ""
+        ).toUpperCase();
+
+        const minimumLocalAmount = minimumLocalAmounts[currency];
+
+        if (!minimumLocalAmount) {
+          return res.status(400).json({
+            error: "La devise de ce pays n'est pas encore prise en charge pour les dépôts."
+          });
+        }
+
+        if (!Number.isFinite(amount) || amount < minimumLocalAmount) {
+          return res.status(400).json({
+            error: "Le dépôt minimum est de " +
+              minimumLocalAmount.toLocaleString("fr-FR") +
+              " " + currency + "."
+          });
+        }
+
+        // Enregistre aussi le pays/devise pour les comptes activés manuellement.
+        await pool.query(
+          `UPDATE users
+           SET country_code = $1, currency = $2, updated_at = NOW()
+           WHERE id = $3`,
+          [countryCode, currency, user.id]
+        );
 
         const exchangeRate = 3000 / minimumLocalAmount;
         const amountXof = Math.round(amount * exchangeRate);
@@ -414,8 +464,8 @@ module.exports = function installDeposits(
              RETURNING id`,
             [
               user.id,
-              user.country_code,
-              user.currency,
+              countryCode,
+              currency,
               amount,
               exchangeRate,
               amountXof
@@ -439,8 +489,8 @@ module.exports = function installDeposits(
             method: "POST",
             body: JSON.stringify({
               amount: amount.toFixed(2),
-currency: user.currency,
-country: user.country_code,
+currency: currency,
+              country: countryCode,
               description: "Dépôt portefeuille WIN CASH",
               customer_email: user.email,
               customer_name:
@@ -477,7 +527,10 @@ country: user.country_code,
         return res.status(201).json({
           ok: true,
           checkoutUrl: checkout.checkout_url,
-          paymentId: checkout.id
+          paymentId: checkout.id,
+          countryCode,
+          currency,
+          minimumLocalAmount
         });
 
       } catch (error) {
