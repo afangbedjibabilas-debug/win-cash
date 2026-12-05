@@ -188,6 +188,20 @@ label{color:#315e7a}
 .page-heading{color:#246fA8}
 footer{color:#607f94}
 
+
+/* Roulette WIN CASH — interface bleu clair */
+.roulette-game{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;padding:18px;border:1px solid #d7e4ea;border-radius:18px;background:linear-gradient(145deg,#ffffff,#edf5f8);box-shadow:0 8px 22px #183b5510}
+.roulette-wheel{width:116px;height:116px;border-radius:50%;border:7px solid #fff;box-shadow:0 5px 16px #173b5530;background:conic-gradient(#398bc5 0 45deg,#fff 45deg 90deg,#183b55 90deg 135deg,#fff 135deg 180deg,#398bc5 180deg 225deg,#fff 225deg 270deg,#183b55 270deg 315deg,#fff 315deg 360deg);display:grid;place-items:center;position:relative}
+.roulette-wheel:before{content:"";position:absolute;inset:35px;border-radius:50%;background:#fff;border:5px solid #dce9ef}
+.roulette-wheel span{position:relative;z-index:1;font-size:30px}
+.roulette-game h3{margin:0 0 8px;color:#183b55}
+.roulette-game p{margin:6px 0;color:#55758a}
+.roulette-result{padding:12px;border-radius:12px;background:#eaf3f7;color:#183b55;font-weight:700;margin:12px 0}
+.roulette-result.win{background:#e4f5eb;color:#187443}
+.roulette-play{background:linear-gradient(90deg,#398bc5,#58add9);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-weight:800;width:100%;max-width:280px}
+.roulette-play:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){.roulette-game{grid-template-columns:1fr;text-align:center}.roulette-wheel{margin:auto}}
+
 </style>
 </head>
 <body>
@@ -366,6 +380,20 @@ footer{color:#607f94}
 
 <div id="page-games" class="hidden">
   <h2 class="page-heading">◎ JEUX WIN CASH</h2>
+
+  <div class="card">
+    <h3>🎡 ROULETTE WIN CASH</h3>
+    <div class="roulette-game">
+      <div class="roulette-wheel" aria-hidden="true"><span>★</span></div>
+      <div>
+        <h3>Une participation, une récompense</h3>
+        <p>Jouez une fois et recevez automatiquement 500 FCFA dans votre Solde Fortune.</p>
+        <p id="rouletteProgress">Chargement de votre participation...</p>
+        <div id="rouletteResult" class="roulette-result" role="status">Votre résultat apparaîtra ici.</div>
+        <button type="button" id="playRoulette" class="roulette-play" disabled>Chargement...</button>
+      </div>
+    </div>
+  </div>
 
   <div class="card">
     <h3>🎯 CACHE TIRAGE</h3>
@@ -692,6 +720,7 @@ if(name==="overview"&&currentUser){
 loadWalletBalance().catch(error=>console.error("Actualisation du Solde Fortune :",error.message));
 }
 if(name==="paidvideos"&&currentUser){loadPaidVideoStatus();}
+if(name==="games"&&currentUser){loadRouletteStatus();}
 if(name==="deposit"&&currentUser){
 updateDepositInfo();
 loadWalletBalance().catch(e=>showDepositMessage(e.message));
@@ -917,6 +946,57 @@ async function loadSportLoto() {
 
 
   
+async function loadRouletteStatus(){
+  const button=$("playRoulette");
+  const result=$("rouletteResult");
+  const progress=$("rouletteProgress");
+  if(!button||!result||!progress)return;
+  button.disabled=true;
+  button.textContent="Chargement...";
+  try{
+    const data=await api("/api/games/roulette/status");
+    progress.textContent=`Expérience ${data.cycleNumber} · Parrainages actifs : ${data.activeReferrals}/${data.referralsRequired}`;
+    if(data.played){
+      result.className="roulette-result";
+      result.textContent="Votre expérience de jeu est terminée ! Veuillez parrainer cinq nouveaux membres actifs pour bénéficier d'une nouvelle expérience de jeu WIN CASH.";
+      button.textContent="Expérience terminée";
+      button.disabled=true;
+    }else{
+      result.className="roulette-result";
+      result.textContent="Vous pouvez jouer maintenant. Toute participation autorisée donne droit à 500 FCFA.";
+      button.textContent="JOUER ET GAGNER 500 FCFA";
+      button.disabled=false;
+    }
+  }catch(error){
+    result.textContent=error.message;
+    button.textContent="Réessayer";
+    button.disabled=true;
+  }
+}
+
+async function playRoulette(){
+  const button=$("playRoulette");
+  const result=$("rouletteResult");
+  if(!button||button.disabled)return;
+  button.disabled=true;
+  button.textContent="Participation en cours...";
+  result.className="roulette-result";
+  result.textContent="Enregistrement sécurisé de votre participation...";
+  try{
+    const data=await api("/api/games/roulette/play",{method:"POST",body:JSON.stringify({})});
+    result.className="roulette-result win";
+    result.textContent=data.message||"GAGNÉ ! 500 FCFA crédités dans votre Solde Fortune.";
+    await loadWalletBalance();
+    await loadRouletteStatus();
+  }catch(error){
+    result.className="roulette-result";
+    result.textContent=error.message;
+    await loadRouletteStatus();
+  }
+}
+
+$("playRoulette")?.addEventListener("click",playRoulette);
+
 async function loadWalletBalance(){
 const d=await api("/api/payments/wallet");
 const n=Number(d.balanceXof||0);
