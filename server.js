@@ -851,8 +851,8 @@ app.post("/api/videos/start", requireAuth, requireActive, async (req, res) => {
     const open = await pool.query(`SELECT id FROM video_watch_sessions WHERE user_id=$1 AND cycle_number=$2 AND video_id=$3 AND completed_at IS NULL`, [uid,state.cycle_number,videoId]);
     if (open.rowCount) return res.json({ sessionId: open.rows[0].id });
     const durationSeconds = Number(req.body.durationSeconds);
-    if (!Number.isInteger(durationSeconds) || durationSeconds < 5 || durationSeconds > 300) {
-      return res.status(400).json({ error: "Durée de vidéo invalide. Vérifiez que la vidéo dure moins de cinq minutes." });
+    if (!Number.isInteger(durationSeconds) || durationSeconds < 5 || durationSeconds > 360) {
+      return res.status(400).json({ error: "Durée de vidéo invalide. Vérifiez que la vidéo dure six minutes maximum." });
     }
     const sessionId = crypto.randomUUID();
     // Durée communiquée par le lecteur; le serveur la borne et contrôle la progression.
