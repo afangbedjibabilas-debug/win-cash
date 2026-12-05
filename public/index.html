@@ -13,210 +13,96 @@
 <meta property="og:title" content="WIN CASH – Plateforme officielle">
 <meta property="og:description" content="Découvrez WIN CASH et créez votre compte.">
 <style>
-:root{
-  font-family:Arial,Helvetica,sans-serif;
-  color:#173b59;
-  background:#edf2f5;
-  --blue:#4d98d2;
-  --blue-dark:#1e5e91;
-  --navy:#153b5a;
-  --muted:#6d879b;
-  --panel:#ffffff;
-  --line:#dce6ed;
-  --soft:#eaf2f8;
-}
+:root{font-family:Arial,sans-serif;color:#f4f5f8;background:#080d18;--panel:#111a2a;--gold:#d9ad52;--gold2:#f4d58a;--muted:#9aa7ba;--border:#26344a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#edf2f5;color:#173b59}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:12px;padding:12px 15px;background:#4d98d2;color:#fff;font-weight:800;cursor:pointer}
+body{margin:0;background:#080d18}
+button,input,select{font:inherit}
+button{border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(120deg,#c2943c,#f0d28a);color:#111827;font-weight:800;cursor:pointer}
 button:disabled{opacity:.55}
-button.secondary{background:#edf4f8;color:#315d7e;border:1px solid #d6e3ec}
-input,select,textarea{width:100%;padding:13px;background:#fff;border:1px solid #cbdbe6;border-radius:10px;color:#173b59}
-label{display:block;margin:13px 0 6px;color:#315d7e;font-weight:bold}
+button.secondary{background:#1b2940;color:white;border:1px solid #31415a}
+input,select{width:100%;padding:13px;background:#0b1423;border:1px solid #34435b;border-radius:10px;color:white}
+label{display:block;margin:13px 0 6px;color:#e8d5aa;font-weight:bold}
 form button{width:100%;margin-top:18px}
 .hidden{display:none!important}
-.muted{color:#71899b;font-size:13px;line-height:1.6}
-.top{
-  background:#fff;padding:14px 22px;display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid #dce6ed;position:sticky;top:0;z-index:20;
-  box-shadow:0 2px 8px #173b590d
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.top{background:#0d1625;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px;color:var(--gold)}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#d8dce5}
+  .brand-lockup{
+display:flex;
+align-items:center;
+gap:12px;
 }
-.brand{font-size:27px;font-weight:900;letter-spacing:1px;color:#286da5}
-.brand small{display:block;font-size:10px;letter-spacing:3px;color:#6e8799}
-.brand-lockup{display:flex;align-items:center;gap:12px}
-.site-logo{width:58px;height:58px;object-fit:contain;border-radius:50%}
+.site-logo{
+width:58px;
+height:58px;
+object-fit:contain;
+border-radius:50%;
+}
+
 .africa-flags{
-  width:100%;max-width:520px;overflow:hidden;margin-top:8px;padding:5px 0;
+  width:100%;
+  max-width:520px;
+  overflow:hidden;
+  margin-top:8px;
+  padding:5px 0;
+  perspective:500px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
 }
-.africa-flags-track{display:flex;width:max-content;animation:africaScroll 40s linear infinite;will-change:transform}
-.africa-flags-track span{display:block;flex:none;white-space:nowrap;padding-right:14px;font-size:19px;line-height:1.7}
-@keyframes africaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.wrap{max-width:1200px;margin:18px auto;padding:0 14px}
-.card{background:#fff;border:1px solid #e0e8ee;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #173b5908}
+.africa-flags-track{
+  display:flex;
+  width:max-content;
+  animation:africaScroll 40s linear infinite;
+  will-change:transform;
+}
+.africa-flags-track span{
+  display:block;
+  flex:none;
+  white-space:nowrap;
+  padding-right:14px;
+  font-size:19px;
+  line-height:1.7;
+  text-shadow:0 3px 5px #000;
+  filter:drop-shadow(0 3px 2px #000);
+}
+@keyframes africaScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@media(max-width:700px){
+  .africa-flags{max-width:360px}
+  .africa-flags-track span{font-size:17px}
+}
+  
+  .wrap{max-width:1200px;margin:22px auto;padding:0 15px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:15px}
 .auth{max-width:520px;margin:35px auto}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
 .tabs button{flex:1}
-.layout{display:block}
-.dashboard-head{background:#fff;border:1px solid #dce6ed;border-radius:18px;padding:16px;margin-bottom:14px}
-.dashboard-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.dashboard-brand .brand{font-size:25px}
-.dashboard-brand .muted{margin:0}
-.menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -2px 0;padding:3px 2px 8px}
-.menu::-webkit-scrollbar,.quick-access::-webkit-scrollbar{display:none}
-.menu button{
-  flex:0 0 auto;min-width:105px;text-align:center;background:#fff;color:#52748d;
-  border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 10px;
-  font-size:13px;white-space:nowrap
-}
-.menu button.active{background:#fff;color:#2d82c4;border-bottom-color:#4d98d2}
-.page-heading{color:#173b59;margin-top:0;font-size:25px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:16px}
+.menu{display:grid;gap:7px;margin-top:17px}
+.menu button{text-align:left;background:#172337;color:#dce3ed;border:1px solid #263750}
+.menu button.active{background:linear-gradient(110deg,#b98a35,#e8c879);color:#101725}
 .info,.notice{padding:14px;border-radius:12px;margin:10px 0;line-height:1.6}
-.info{background:#edf4f8;color:#315d7e}
-.notice{background:#fff6e4;color:#7a5a1c;border:1px solid #f0dfb7;font-size:13px}
+.info{background:#172337}
+.notice{background:#2b2417;color:#f0d69e;border:1px solid #69552c;font-size:13px}
+.page-heading{color:var(--gold2);margin-top:0}
 .grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{padding:18px;border-radius:15px;background:#f4f8fb;border:1px solid #e1eaf0}
-.stat span{display:block;color:#668198;margin-bottom:12px}
-.stat strong{font-size:21px;color:#286da5}
+.stat{padding:18px;border-radius:15px;background:linear-gradient(130deg,#18283d,#101a2a);border:1px solid #ffffff16}
+.stat span{display:block;color:#cbd4e2;margin-bottom:12px}
+.stat strong{font-size:21px;color:var(--gold2)}
 .wide{grid-column:1/-1}
-.home{background:#f4f8fb;padding:18px;border-radius:15px;margin:16px 0;border:1px solid #e1eaf0}
-.schedule{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:13px;margin:8px 0;display:flex;justify-content:space-between}
-.day{color:#4d98d2}
-.quick-title{font-size:22px;color:#173b59;margin:20px 0 12px}
-.quick-access{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
-  background:#f1f6f9;border-radius:18px;padding:14px;margin:18px 0
-}
-.quick-tile{
-  min-width:0;overflow:hidden;background:#fff;border:1px solid #e1eaf0;
-  border-radius:17px;color:#244d6b;display:flex;flex-direction:column;
-  align-items:stretch;gap:0;padding:0;font-size:13px;font-weight:700;
-  line-height:1.25;text-align:center;box-shadow:0 2px 6px #173b5910
-}
-.quick-tile:active{transform:scale(.98)}
-.quick-art{
-  position:relative;height:104px;width:100%;display:grid;place-items:center;
-  overflow:hidden;color:#fff;font-size:46px;isolation:isolate;
-  text-shadow:0 3px 7px #102f4b70
-}
-.quick-art:before,.quick-art:after{
-  content:"";position:absolute;border-radius:50%;z-index:-1;
-  background:#ffffff24
-}
-.quick-art:before{width:100px;height:100px;right:-25px;top:-38px}
-.quick-art:after{width:65px;height:65px;left:-20px;bottom:-28px}
-.quick-art span{filter:drop-shadow(0 4px 5px #153b5a55)}
-.art-home{background:linear-gradient(135deg,#2f85c7,#173e75)}
-.art-revenue{background:linear-gradient(135deg,#2c9e9a,#17617a)}
-.art-tasks{background:linear-gradient(135deg,#7186d8,#354e9b)}
-.art-channels{background:linear-gradient(135deg,#d94f6d,#8d2e68)}
-.art-games{background:linear-gradient(135deg,#8861d5,#44318d)}
-.art-sport{background:linear-gradient(135deg,#269e83,#17604f)}
-.art-training{background:linear-gradient(135deg,#e5a642,#a65c28)}
-.art-tiktok{background:linear-gradient(135deg,#26374d,#111827)}
-.art-design{background:linear-gradient(135deg,#bd65c9,#673f9e)}
-.art-history{background:linear-gradient(135deg,#5e8ea8,#31566f)}
-.art-profile{background:linear-gradient(135deg,#5399ce,#28618d)}
-.art-deposit{background:linear-gradient(135deg,#2ba77d,#17674e)}
-.art-withdraw{background:linear-gradient(135deg,#4889c9,#245181)}
-.art-referral{background:linear-gradient(135deg,#e18a55,#a84e36)}
-.art-loan{background:linear-gradient(135deg,#6d8c9e,#3d5a6e)}
-.art-about{background:linear-gradient(135deg,#7a91a8,#465b76)}
-.art-support{background:linear-gradient(135deg,#4b9cb4,#28627f)}
-.quick-label{display:block;padding:11px 5px 12px;min-height:43px}
-.quick-tile.active{outline:2px solid #4d98d2;background:#f4faff}
-.bottom-nav{
-  display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;
-  background:#fff;border-top:1px solid #dce6ed;padding:7px 5px calc(7px + env(safe-area-inset-bottom));
-  box-shadow:0 -3px 12px #173b5910;justify-content:space-around
-}
-.bottom-nav button{
-  flex:1;background:transparent;color:#638198;border-radius:10px;padding:6px 3px;
-  display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px
-}
-.bottom-nav button .bottom-icon{font-size:21px;line-height:1.1}
-.bottom-nav button.active{color:#3488c8;background:#f0f7fc}
-footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
+.home{background:#111a2a;padding:18px;border-radius:15px;margin:16px 0;border:1px solid var(--border)}
+.schedule{background:#172337;border-radius:12px;padding:13px;margin:8px 0;display:flex;justify-content:space-between}
+.day{color:var(--gold2)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 @media(max-width:700px){
-  .top{padding:10px 14px}
-  .site-logo{width:46px;height:46px}
-  .brand{font-size:23px}
-  .africa-flags{max-width:100%}
-  .africa-flags-track span{font-size:17px}
-  .wrap{margin:12px auto;padding:0 10px 82px}
-  .card{padding:15px;border-radius:16px}
-  .dashboard-head{padding:12px}
-  .dashboard-brand .brand{font-size:22px}
-  .menu{gap:3px;margin-top:10px}
-  .menu button{min-width:88px;font-size:12px;padding:10px 7px}
-  .quick-access{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px}
-  .quick-tile{min-height:0;font-size:12px;padding:0}
-  .quick-art{height:88px;font-size:39px}.quick-label{padding:9px 4px 10px;min-height:40px}
-  .bottom-nav{display:flex}
-  .grid{grid-template-columns:1fr}
+.layout{grid-template-columns:1fr}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.menu button{text-align:center;font-size:12px;padding:11px 4px}
+.grid{grid-template-columns:1fr}
 }
-@media(min-width:701px){
-  .quick-access{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-
-/* WIN CASH - carrousel d'actualités 3D */
-.news3d-section{max-width:1200px;margin:18px auto 22px;padding:0 14px}
-.news3d-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
-.news3d-heading h2{font-size:21px;letter-spacing:.3px;color:#173b59;margin:0}
-.news3d-heading span{font-size:11px;font-weight:800;color:#438dc5;background:#e3f0f9;padding:7px 10px;border-radius:20px}
-.news3d-stage{height:330px;position:relative;perspective:1100px;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at center,#dcecf7 0%,#edf2f5 62%,#e5edf3 100%);display:flex;align-items:center;justify-content:center;isolation:isolate}
-.news3d-track{position:relative;width:220px;height:270px;transform-style:preserve-3d;animation:winNewsSpin 21s linear infinite}
-.news3d-stage:hover .news3d-track,.news3d-stage:focus-within .news3d-track{animation-play-state:paused}
-.news3d-card{position:absolute;inset:0;width:220px;height:270px;overflow:hidden;border-radius:17px;background:#fff;border:1px solid #d5e2eb;box-shadow:0 12px 26px #153b5a30;backface-visibility:hidden;text-decoration:none;color:#173b59;display:flex;flex-direction:column}
-.news3d-card:nth-child(1){transform:rotateY(0deg) translateZ(205px)}
-.news3d-card:nth-child(2){transform:rotateY(120deg) translateZ(205px)}
-.news3d-card:nth-child(3){transform:rotateY(240deg) translateZ(205px)}
-.news3d-card img{width:100%;height:155px;object-fit:cover;display:block;background:#dce8f0}
-.news3d-copy{padding:11px 12px;display:flex;flex:1;flex-direction:column;gap:6px}
-.news3d-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:#438dc5}
-.news3d-title{font-size:14px;font-weight:800;line-height:1.25}
-.news3d-cta{margin-top:auto;font-size:11px;color:#fff;background:#4d98d2;border-radius:8px;padding:7px 9px;align-self:flex-start;font-weight:800}
-.news3d-hint{text-align:center;color:#71899b;font-size:11px;margin:8px 0 0}
-@keyframes winNewsSpin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
-@media(max-width:700px){
- .news3d-section{margin:12px auto 16px;padding:0 10px}
- .news3d-heading h2{font-size:18px}
- .news3d-stage{height:300px}
- .news3d-track{width:196px;height:252px}
- .news3d-card{width:196px;height:252px}
- .news3d-card:nth-child(1){transform:rotateY(0deg) translateZ(178px)}
- .news3d-card:nth-child(2){transform:rotateY(120deg) translateZ(178px)}
- .news3d-card:nth-child(3){transform:rotateY(240deg) translateZ(178px)}
- .news3d-card img{height:142px}
- .news3d-title{font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){.news3d-track{animation:none;transform:rotateY(-12deg)}}
-
-
-/* Cartes photographiques naturelles des rubriques */
-.quick-art{height:112px;width:100%;position:relative;display:block;overflow:hidden;background:#dce8f0}
-.quick-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease}
-.quick-tile:hover .quick-art img{transform:scale(1.06)}
-.quick-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#102d4770);pointer-events:none}
-.quick-art .photo-mark{position:absolute;right:9px;bottom:8px;z-index:1;color:#fff;font-size:20px;text-shadow:0 2px 6px #0008}
-.quick-label{display:block;padding:10px 5px 12px;min-height:43px;font-weight:800;color:#244d6b}
-.video-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
-.video-feature-card{overflow:hidden;border:1px solid #dce6ed;border-radius:15px;background:#fff}
-.video-feature-card img{width:100%;height:145px;object-fit:cover;display:block}
-.video-feature-card .video-feature-copy{padding:12px}
-.video-feature-card h3{font-size:15px;line-height:1.3;margin:0 0 7px;color:#173b59}
-.video-feature-card p{font-size:12px;line-height:1.5;color:#6d879b;margin:0}
-.video-pill{display:inline-block;margin-top:9px;background:#eaf2f8;color:#2c76ad;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:900}
-.video-notice{padding:14px;background:#fff6e4;border:1px solid #f0dfb7;border-radius:12px;color:#76571e;font-size:13px;line-height:1.55;margin:14px 0}
-@media(max-width:700px){
- .quick-art{height:92px}
- .video-feature{grid-template-columns:1fr}
- .video-feature-card{display:grid;grid-template-columns:116px minmax(0,1fr);min-height:116px}
- .video-feature-card img{height:100%;min-height:116px}
-}
-
 </style>
 </head>
 <body>
@@ -240,43 +126,6 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 </div>
   <strong id="headerMember">Membre</strong>
 </header>
-
-<section class="news3d-section" aria-label="Actualités et vidéos WIN CASH">
-  <div class="news3d-heading">
-    <h2>ACTUALITÉS &amp; VIDÉOS</h2>
-    <span>À LA UNE</span>
-  </div>
-  <div class="news3d-stage">
-    <div class="news3d-track">
-      <a class="news3d-card" href="https://www.basketsession.com/NBA/victor-wembanyama-carton-76ers-elimines/" target="_blank" rel="noopener noreferrer">
-        <img src="https://s.hdnux.com/photos/01/63/44/77/30298074/3/rawImage.jpg" alt="Victor Wembanyama face aux Philadelphia 76ers" loading="lazy">
-        <div class="news3d-copy">
-          <span class="news3d-tag">NBA · Actualité</span>
-          <span class="news3d-title">Victor Wembanyama : le carton face aux 76ers</span>
-          <span class="news3d-cta">Lire l'article ↗</span>
-        </div>
-      </a>
-      <a class="news3d-card" href="https://www.fcbarcelona.fr/fr/football/equipe-premiere/actualites/4618367/communique-medical-de-lamine-yamal" target="_blank" rel="noopener noreferrer">
-        <img src="https://www.fcbarcelona.com/photo-resources/2026/12/02/9c9955ba-b5f6-41df-a2ab-0f6a5fbc17bb/_MGA2421.jpg?height=750&amp;width=1200" alt="Lamine Yamal avec le FC Barcelone" loading="lazy">
-        <div class="news3d-copy">
-          <span class="news3d-tag">Football · FC Barcelone</span>
-          <span class="news3d-title">Communiqué médical de Lamine Yamal</span>
-          <span class="news3d-cta">Lire l'article ↗</span>
-        </div>
-      </a>
-      <a class="news3d-card" href="https://www.youtube.com/watch?v=w4nnSDijcA0" target="_blank" rel="noopener noreferrer">
-        <img src="https://img.youtube.com/vi/w4nnSDijcA0/hqdefault.jpg" alt="Aperçu de la vidéo YouTube" loading="lazy">
-        <div class="news3d-copy">
-          <span class="news3d-tag">Vidéo · YouTube</span>
-          <span class="news3d-title">La vidéo à découvrir</span>
-          <span class="news3d-cta">Regarder la vidéo ▶</span>
-        </div>
-      </a>
-    </div>
-  </div>
-  <p class="news3d-hint">Les actualités défilent automatiquement · Touchez une carte pour ouvrir le contenu</p>
-</section>
-
   
 <main class="wrap">
 
@@ -345,24 +194,35 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 <section id="dashboard" class="hidden">
 <div class="layout">
 
-<div class="dashboard-head">
-  <div class="dashboard-brand">
-    <div>
-      <div class="brand">WIN CASH</div>
-      <p class="muted">ESPACE PERSONNEL · <strong id="welcomeName">Bienvenue</strong></p>
-    </div>
-    <button id="logout" class="secondary" type="button">Déconnexion</button>
-  </div>
-  <nav class="menu" aria-label="Navigation principale">
-    <button data-page="overview" class="active" type="button">⌂ Accueil</button>
-    <button data-page="revenues" type="button">◆ Revenus</button>
-    <button data-page="tasks" type="button">▤ Tâches</button>
-    <button data-page="videos" type="button">▶ Vidéos rémunérées</button>
-    <button data-page="games" type="button">🎮 Jeux</button>
-    <button data-page="sport" type="button">🏆 Sport</button>
-    <button data-page="channels" type="button">▶ Chaînes</button>
-  </nav>
-</div>
+<aside class="card">
+<div class="brand">WIN CASH</div>
+<p class="muted">ESPACE PERSONNEL</p>
+<h3 id="welcomeName">Bienvenue</h3>
+
+<nav class="menu">
+<button data-page="overview" class="active" type="button">⌂ Tableau de bord</button>
+<button data-page="revenues" type="button">◆ Revenus</button>
+<button data-page="tasks" type="button">▤ Tâches</button>
+<button data-page="channels" type="button">▶ Nos chaînes</button>
+<button data-page="paidvideos" type="button">▶ Vidéos rémunérées</button>
+<button data-page="games" type="button">◎ Jeux</button> 
+  <button data-page="sport" type="button">🏆 WIN CASH SPORT</button>
+<button data-page="training" type="button">▣ Formation</button>
+<button data-page="tiktok" type="button">♪ Formation TikTok</button>
+<button data-page="design" type="button">✎ Formation Design</button>
+<button data-page="history" type="button">◷ Historique</button>
+<button data-page="profile" type="button">♙ Mon profil</button>
+<button data-page="deposit" type="button">＋ Dépôt</button>
+<button data-page="withdraw" type="button">↗ Retrait</button>
+<button data-page="referral" type="button">♧ Parrainage</button>
+<button data-page="loan" type="button">▣ Demander un prêt</button>
+<button data-page="about" type="button">ⓘ À propos</button>
+  <button data-page="support" type="button">✉ Contact / Réclamations</button>
+</nav>
+
+<br>
+<button id="logout" class="secondary" type="button" style="width:100%">Se déconnecter</button>
+</aside>
 
 <section class="card">
 
@@ -381,28 +241,6 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 </div>
 
 <div id="overviewInfo"></div>
-
-<h3 class="quick-title">Explorer WIN CASH</h3>
-<div class="quick-access" aria-label="Toutes les rubriques WIN CASH">
-  <button class="quick-tile" data-page="overview" type="button"><span class="quick-art art-home"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Espace de travail" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Tableau de bord</span></button>
-  <button class="quick-tile" data-page="revenues" type="button"><span class="quick-art art-revenue"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Gestion des revenus" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Revenus</span></button>
-  <button class="quick-tile" data-page="tasks" type="button"><span class="quick-art art-tasks"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Organisation des tâches" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Tâches</span></button>
-  <button class="quick-tile" data-page="videos" type="button"><span class="quick-art art-videos"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Regarder une vidéo" loading="lazy"><span class="photo-mark">▶</span></span><span class="quick-label">Vidéos rémunérées</span></button>
-  <button class="quick-tile" data-page="channels" type="button"><span class="quick-art art-channels"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Création de contenu vidéo" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Nos chaînes</span></button>
-  <button class="quick-tile" data-page="games" type="button"><span class="quick-art art-games"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Jeux vidéo" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Jeux</span></button>
-  <button class="quick-tile" data-page="sport" type="button"><span class="quick-art art-sport"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Sport" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">WIN CASH SPORT</span></button>
-  <button class="quick-tile" data-page="training" type="button"><span class="quick-art art-training"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Formation" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Formation</span></button>
-  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-art art-tiktok"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Réseaux sociaux" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Formation TikTok</span></button>
-  <button class="quick-tile" data-page="design" type="button"><span class="quick-art art-design"><img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Design numérique" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Formation Design</span></button>
-  <button class="quick-tile" data-page="history" type="button"><span class="quick-art art-history"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Documents et historique" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Historique</span></button>
-  <button class="quick-tile" data-page="profile" type="button"><span class="quick-art art-profile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Profil utilisateur" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Mon profil</span></button>
-  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-art art-deposit"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Paiement sécurisé" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Dépôt</span></button>
-  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-art art-withdraw"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Retrait d'argent" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Retrait</span></button>
-  <button class="quick-tile" data-page="referral" type="button"><span class="quick-art art-referral"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375b481?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Équipe et parrainage" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Parrainage</span></button>
-  <button class="quick-tile" data-page="loan" type="button"><span class="quick-art art-loan"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Services financiers" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Demander un prêt</span></button>
-  <button class="quick-tile" data-page="about" type="button"><span class="quick-art art-about"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Entreprise" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">À propos</span></button>
-  <button class="quick-tile" data-page="support" type="button"><span class="quick-art art-support"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Service client" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Contact / Réclamations</span></button>
-</div>
 
 <div class="home">
 <h3>Programme des activités</h3>
@@ -424,26 +262,6 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 <div id="page-tasks" class="hidden">
 <h2 class="page-heading">Mes tâches</h2>
 <div class="notice">Les tâches quotidiennes seront activées après leur programmation.</div>
-</div>
-
-
-<div id="page-videos" class="hidden">
-  <h2 class="page-heading">▶ Regarder des vidéos et gagner des revenus</h2>
-  <p class="muted">Découvrez ici les vidéos proposées par WIN CASH et les conditions de participation.</p>
-  <div class="video-notice">
-    <strong>Activation en préparation</strong><br>
-    Les vidéos rémunérées ne sont pas encore ouvertes. Les récompenses seront affichées et créditées uniquement après la mise en place de la validation sécurisée des visionnages.
-  </div>
-  <div class="video-feature">
-    <article class="video-feature-card">
-      <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Personne qui regarde une vidéo sur un écran" loading="lazy">
-      <div class="video-feature-copy"><h3>Vidéos à regarder</h3><p>Les vidéos disponibles et leur durée seront publiées dans cette rubrique.</p><span class="video-pill">BIENTÔT DISPONIBLE</span></div>
-    </article>
-    <article class="video-feature-card">
-      <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Suivi des gains et des récompenses" loading="lazy">
-      <div class="video-feature-copy"><h3>Vos récompenses</h3><p>Consultez les gains validés après chaque visionnage éligible.</p><span class="video-pill">SUIVI DES GAINS</span></div>
-    </article>
-  </div>
 </div>
 
 <div id="page-channels" class="hidden">
@@ -516,6 +334,23 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 
 
 
+<div id="page-paidvideos" class="hidden">
+<h2 class="page-heading">Vidéos rémunérées WIN CASH</h2>
+<p>Terminez chaque vidéo pour recevoir automatiquement 500 FCFA dans votre Solde Fortune.</p>
+<div class="stats">
+ <div class="stat"><span>Vidéos terminées</span><strong id="videoProgress">0 / 3</strong></div>
+ <div class="stat"><span>Gains de cette expérience</span><strong id="videoEarnings">0 FCFA</strong></div>
+ <div class="stat"><span>Filleuls actifs</span><strong id="videoReferrals">0 / 5</strong></div>
+</div>
+<div id="videoNotice" class="notice" role="status">Chargement du programme vidéo...</div>
+<div id="paidVideoCards" class="grid"></div>
+<div id="paidVideoPlayer" class="card hidden">
+ <h3 id="paidVideoTitle">Lecture de la vidéo</h3>
+ <div id="youtubePlayer"></div>
+ <p id="paidVideoStatus" class="notice">Regardez la vidéo jusqu'à la fin.</p>
+</div>
+</div>
+
 <div id="page-training" class="hidden">
 <h2 class="page-heading">Formation</h2>
 <div class="notice">Les contenus de formation seront publiés ici.</div>
@@ -557,9 +392,13 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 <div class="card">
 <h3>Mon portefeuille WIN CASH</h3>
 <div class="info">Solde disponible : <strong id="walletBalance">0 FCFA</strong></div>
+<label for="depositCountry">Pays de paiement</label>
+<select id="depositCountry">
+<option value="">Chargement des pays disponibles...</option>
+</select>
 <div class="notice">
-<strong id="depositMinimum">Dépôt minimum : chargement...</strong>
-<p id="depositCountryInfo">Paiement dans la monnaie de votre pays.</p>
+<strong id="depositMinimum">Sélectionnez votre pays pour afficher le minimum.</strong>
+<p id="depositCountryInfo">Le paiement sera effectué dans la monnaie locale. Votre portefeuille reste crédité en FCFA.</p>
 </div>
 <label for="depositAmount" id="depositAmountLabel">Montant du dépôt</label>
 <input id="depositAmount" type="number" min="1" step="any" inputmode="decimal" placeholder="Entrez le montant">
@@ -688,14 +527,6 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 </div>
 </section>
 
-<nav class="bottom-nav" aria-label="Accès rapide mobile">
-  <button data-page="overview" class="active" type="button"><span class="bottom-icon">⌂</span><span>Accueil</span></button>
-  <button data-page="revenues" type="button"><span class="bottom-icon">★</span><span>Revenus</span></button>
-  <button data-page="deposit" type="button"><span class="bottom-icon">＋</span><span>Dépôt</span></button>
-  <button data-page="history" type="button"><span class="bottom-icon">◷</span><span>Historique</span></button>
-  <button data-page="overview" type="button" onclick="document.querySelector('.quick-title')?.scrollIntoView({behavior:'smooth'})"><span class="bottom-icon">▦</span><span>Menu</span></button>
-</nav>
-
 <footer>WIN CASH · Espace membre sécurisé</footer>
 </main>
 
@@ -753,10 +584,11 @@ document.querySelectorAll("[id^='page-']").forEach(p=>p.classList.add("hidden"))
 const page=$("page-"+name);
 if(page)page.classList.remove("hidden");
 
-document.querySelectorAll("[data-page]").forEach(b=>{
+document.querySelectorAll(".menu button").forEach(b=>{
 b.classList.toggle("active",b.dataset.page===name);
 });
 
+if(name==="paidvideos"&&currentUser){loadPaidVideoStatus();}
 if(name==="deposit"&&currentUser){
 updateDepositInfo();
 loadWalletBalance().catch(e=>showDepositMessage(e.message));
@@ -1107,38 +939,83 @@ async function submitWithdrawal() {
   }
       }
   
-function updateDepositInfo(){
-const currency=currentUser&&currentUser.currency;
-
-const minimums={
-XOF:3000,
-XAF:3000,
-NGN:6802,
-GHS:59.45,
-GNF:44517
+const DEPOSIT_MINIMUMS = {
+  XOF: 3000,
+  XAF: 3000,
+  NGN: 6802,
+  GHS: 59.45,
+  GNF: 44517
 };
 
-const minimum=minimums[currency];
+function updateDepositCurrencyInfo(currency){
+  const minimum = DEPOSIT_MINIMUMS[currency];
 
-if(!minimum){
-$("depositMinimum").textContent="Devise non prise en charge";
-$("depositCountryInfo").textContent="Veuillez contacter le support.";
-return;
+  if(!minimum){
+    $("depositMinimum").textContent="Sélectionnez un pays pris en charge.";
+    $("depositCountryInfo").textContent="Choisissez votre pays dans la liste.";
+    $("depositAmount").removeAttribute("min");
+    $("depositAmount").placeholder="Entrez le montant";
+    $("depositAmountLabel").textContent="Montant du dépôt";
+    return;
+  }
+
+  $("depositMinimum").textContent =
+    "Dépôt minimum : "+minimum.toLocaleString("fr-FR")+" "+currency;
+  $("depositCountryInfo").textContent =
+    "Paiement dans votre monnaie locale. Votre Solde Fortune reste en FCFA.";
+  $("depositAmount").min=minimum;
+  $("depositAmount").placeholder="Minimum : "+minimum+" "+currency;
+  $("depositAmountLabel").textContent="Montant du dépôt ("+currency+")";
 }
 
-$("depositMinimum").textContent=
-"Dépôt minimum : "+minimum.toLocaleString("fr-FR")+" "+currency;
+async function updateDepositInfo(){
+  const select=$("depositCountry");
+  select.innerHTML='<option value="">Chargement des pays disponibles...</option>';
 
-$("depositCountryInfo").textContent=
-"Paiement dans votre monnaie locale. Votre Solde Fortune reste en FCFA.";
+  try{
+    const d=await api("/api/payments/countries");
+    const countries=(d.countries||[]).filter(c =>
+      c.is_active===true && DEPOSIT_MINIMUMS[c.default_currency]
+    );
 
-$("depositAmount").min=minimum;
-$("depositAmount").placeholder="Minimum : "+minimum+" "+currency;
-$("depositAmountLabel").textContent="Montant du dépôt ("+currency+")";
+    select.innerHTML='<option value="">Choisissez votre pays</option>';
+
+    countries.forEach(c=>{
+      const option=document.createElement("option");
+      option.value=c.iso_code;
+      option.textContent=(c.name||c.country_name||c.iso_code)+
+        " — "+c.default_currency;
+      select.appendChild(option);
+    });
+
+    const savedCountry=String(currentUser&&currentUser.countryCode||"").toUpperCase();
+    if(savedCountry && countries.some(c=>c.iso_code===savedCountry)){
+      select.value=savedCountry;
+      const selected=countries.find(c=>c.iso_code===savedCountry);
+      updateDepositCurrencyInfo(selected.default_currency);
+    }else{
+      updateDepositCurrencyInfo("");
+    }
+
+    select.onchange=()=>{
+      const selected=countries.find(c=>c.iso_code===select.value);
+      updateDepositCurrencyInfo(selected?selected.default_currency:"");
+    };
+  }catch(error){
+    select.innerHTML='<option value="">Pays indisponibles</option>';
+    $("depositMinimum").textContent="Impossible de charger les devises.";
+    $("depositCountryInfo").textContent=error.message;
   }
+}
 async function beginDeposit(){
 const button=$("startDeposit");
 const amount=Number($("depositAmount").value);
+const country=$("depositCountry").value;
+
+if(!country){
+showDepositMessage("Veuillez sélectionner votre pays de paiement.");
+return;
+}
 
 if(!Number.isFinite(amount)||amount<=0){
 showDepositMessage("Veuillez entrer un montant valide dans votre monnaie locale.");
@@ -1151,7 +1028,7 @@ showDepositMessage("Préparation du paiement SASPAY...");
 try{
 const d=await api("/api/payments/deposit",{
 method:"POST",
-body:JSON.stringify({amount})
+body:JSON.stringify({amount,country})
 });
 
 if(!d.checkoutUrl||!d.paymentId){
@@ -1159,6 +1036,8 @@ throw new Error("Lien de paiement SASPAY invalide.");
 }
 
 currentDepositId=d.paymentId;
+if(d.countryCode) currentUser.countryCode=d.countryCode;
+if(d.currency) currentUser.currency=d.currency;
 sessionStorage.setItem("wincash_deposit_payment_id",currentDepositId);
 window.location.href=d.checkoutUrl;
 
@@ -1315,13 +1194,8 @@ alert(e.message);
 $("showLogin").addEventListener("click",()=>show("login"));
 $("showRegister").addEventListener("click",()=>show("register"));
 
-document.querySelectorAll("[data-page]").forEach(b=>{
-b.addEventListener("click",()=>{
-  openPage(b.dataset.page);
-  document.querySelectorAll("[data-page]").forEach(item=>{
-    item.classList.toggle("active",item===b);
-  });
-});
+document.querySelectorAll(".menu button").forEach(b=>{
+b.addEventListener("click",()=>openPage(b.dataset.page));
 });
 
 $("startDeposit").addEventListener("click",beginDeposit);
@@ -1557,6 +1431,136 @@ $("supportReplyForm").addEventListener("submit", async event => {
   }
 });
                             
+
+
+// Programme de vidéos rémunérées WIN CASH
+const WINCASH_PAID_VIDEOS = [
+  { id: "2jvmzhO3TGg", title: "Vidéo 1" },
+  { id: "5YsDbyY-UYU", title: "Vidéo 2" },
+  { id: "ETRbmfLSMhU", title: "Vidéo 3" }
+];
+let paidVideoPlayer = null;
+let paidVideoSession = null;
+let paidVideoHeartbeat = null;
+let paidVideoCurrentId = null;
+let paidVideoDuration = 0;
+let paidVideoLastTime = 0;
+let paidVideoApiReady = false;
+
+function loadYouTubeIframeAPI() {
+  if (window.YT && window.YT.Player) { paidVideoApiReady = true; return Promise.resolve(); }
+  if (window.__wincashYTLoading) return window.__wincashYTLoading;
+  window.__wincashYTLoading = new Promise((resolve, reject) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previous === "function") previous();
+      paidVideoApiReady = true; resolve();
+    };
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.onerror = () => reject(new Error("Impossible de charger le lecteur YouTube."));
+    document.head.appendChild(script);
+  });
+  return window.__wincashYTLoading;
+}
+
+async function loadPaidVideoStatus() {
+  const notice = $("videoNotice");
+  notice.textContent = "Chargement de votre expérience...";
+  try {
+    const data = await api("/api/videos/status");
+    $("videoProgress").textContent = `${data.completedInCycle} / 3`;
+    $("videoEarnings").textContent = `${Number(data.earnedInCycle).toLocaleString("fr-FR")} FCFA`;
+    $("videoReferrals").textContent = `${data.activeReferrals} / 5`;
+    const cards = $("paidVideoCards"); cards.replaceChildren();
+    if (data.completedInCycle >= 3) {
+      if (data.unlocked) notice.textContent = "Votre nouvelle expérience vidéo est débloquée. Actualisez la page si les vidéos ne s'affichent pas.";
+      else notice.textContent = "Votre expérience vidéo est expirée ! Veuillez parrainer de nouveaux membres pour bénéficier d'une nouvelle expérience vidéo WIN CASH.";
+    } else {
+      notice.textContent = "Terminez les 3 vidéos. Chaque vidéo terminée rapporte automatiquement 500 FCFA.";
+    }
+    WINCASH_PAID_VIDEOS.forEach((video, i) => {
+      const done = data.completedVideoIds.includes(video.id);
+      const card = document.createElement("div"); card.className = "info";
+      const title = document.createElement("strong"); title.textContent = `${video.title} — ${done ? "Terminée" : "500 FCFA"}`;
+      const status = document.createElement("p"); status.textContent = done ? "Récompense déjà créditée" : "À regarder jusqu'à la fin";
+      const button = document.createElement("button"); button.type = "button"; button.textContent = done ? "Déjà terminée" : "Regarder la vidéo"; button.disabled = done || data.completedInCycle >= 3;
+      button.addEventListener("click", () => startPaidVideo(video));
+      card.append(title, status, button); cards.appendChild(card);
+    });
+    if (data.completedInCycle >= 3 && !data.unlocked) {
+      $("paidVideoCards").classList.add("hidden");
+    } else $("paidVideoCards").classList.remove("hidden");
+  } catch (error) { notice.textContent = error.message; }
+}
+
+async function startPaidVideo(video) {
+  try {
+    await loadYouTubeIframeAPI();
+    paidVideoSession = null;
+    paidVideoCurrentId = video.id;
+    $("paidVideoPlayer").classList.remove("hidden");
+    $("paidVideoTitle").textContent = video.title;
+    $("paidVideoStatus").textContent = "La lecture commence. Ne quittez pas la vidéo.";
+    if (paidVideoPlayer && paidVideoPlayer.destroy) paidVideoPlayer.destroy();
+    paidVideoPlayer = new YT.Player("youtubePlayer", {
+      height: "390", width: "100%", videoId: video.id,
+      playerVars: { playsinline: 1, rel: 0 },
+      events: {
+        onReady: async event => {
+          paidVideoDuration = Math.ceil(event.target.getDuration());
+          paidVideoLastTime = event.target.getCurrentTime();
+          try {
+            const started = await api("/api/videos/start", { method: "POST", body: JSON.stringify({ videoId: video.id, durationSeconds: paidVideoDuration }) });
+            paidVideoSession = started.sessionId;
+            $("paidVideoStatus").textContent = "Lecture suivie. Le crédit sera effectué automatiquement à la fin.";
+          } catch (error) { $("paidVideoStatus").textContent = error.message; event.target.pauseVideo(); }
+        },
+        onStateChange: event => {
+          if (event.data === YT.PlayerState.PLAYING) startPaidVideoHeartbeat();
+          if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.BUFFERING) stopPaidVideoHeartbeat();
+          if (event.data === YT.PlayerState.ENDED) completePaidVideo();
+        },
+        onError: () => { $("paidVideoStatus").textContent = "Cette vidéo ne peut pas être lue ici. Contactez l'administration."; stopPaidVideoHeartbeat(); }
+      }
+    });
+  } catch (error) { $("videoNotice").textContent = error.message; }
+}
+
+function startPaidVideoHeartbeat() {
+  stopPaidVideoHeartbeat();
+  paidVideoHeartbeat = setInterval(async () => {
+    if (!paidVideoPlayer || !paidVideoSession) return;
+    try {
+      const current = paidVideoPlayer.getCurrentTime();
+      const delta = Math.max(0, Math.min(12, current - paidVideoLastTime));
+      paidVideoLastTime = current;
+      if (delta > 0) await api("/api/videos/heartbeat", { method: "POST", body: JSON.stringify({ sessionId: paidVideoSession, watchedSeconds: Math.floor(delta) }) });
+    } catch (error) { $("paidVideoStatus").textContent = error.message; stopPaidVideoHeartbeat(); }
+  }, 10000);
+}
+function stopPaidVideoHeartbeat() { if (paidVideoHeartbeat) clearInterval(paidVideoHeartbeat); paidVideoHeartbeat = null; }
+
+async function completePaidVideo() {
+  stopPaidVideoHeartbeat();
+  if (!paidVideoSession) return;
+  try {
+    if (paidVideoPlayer && paidVideoSession) {
+      const finalTime = paidVideoPlayer.getCurrentTime();
+      const finalDelta = Math.max(0, Math.min(12, Math.floor(finalTime - paidVideoLastTime)));
+      if (finalDelta > 0) await api("/api/videos/heartbeat", { method: "POST", body: JSON.stringify({ sessionId: paidVideoSession, watchedSeconds: finalDelta }) });
+    }
+    const result = await api("/api/videos/complete", { method: "POST", body: JSON.stringify({ sessionId: paidVideoSession }) });
+    paidVideoSession = null;
+    $("paidVideoStatus").textContent = result.message || "Vidéo terminée : 500 FCFA crédités automatiquement.";
+    await loadWalletBalance();
+    await loadPaidVideoStatus();
+  } catch (error) {
+    $("paidVideoStatus").textContent = error.message;
+  }
+}
+
+
 </script>
 </body>
 </html>
