@@ -358,6 +358,36 @@ CREATE TABLE IF NOT EXISTS wallet_transactions (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS video_reward_state (
+  user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  cycle_number INTEGER NOT NULL DEFAULT 1,
+  completed_in_cycle INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS video_watch_sessions (
+  id UUID PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  video_id VARCHAR(20) NOT NULL,
+  cycle_number INTEGER NOT NULL,
+  expected_seconds INTEGER NOT NULL,
+  watched_seconds INTEGER NOT NULL DEFAULT 0,
+  last_heartbeat_at TIMESTAMPTZ,
+  started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  completed_at TIMESTAMPTZ,
+  UNIQUE(user_id, cycle_number, video_id)
+);
+
+CREATE TABLE IF NOT EXISTS video_reward_transactions (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id),
+  cycle_number INTEGER NOT NULL,
+  video_id VARCHAR(20) NOT NULL,
+  amount_xof BIGINT NOT NULL DEFAULT 500 CHECK (amount_xof = 500),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(user_id, cycle_number, video_id)
+);
+
   `);
 }
 
@@ -765,6 +795,113 @@ app.post("/api/auth/logout", (req, res) => {
   });
 });
 
+
+/* =========================================
+   VIDÉOS RÉMUNÉRÉES — WIN CASH
+========================================= */
+const PAID_VIDEO_IDS = ["2jvmzhO3TGg", "5YsDbyY-UYU", "ETRbmfLSMhU"];
+
+app.get("/api/videos/status", requireAuth, requireActive, async (req, res) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const uid = req.session.userId;
+    const referrals = await client.query(
+      `SELECT COUNT(*)::int AS total FROM users
+       WHERE referred_by = $1 AND activation_status = 'active'`, [uid]);
+    const activeReferrals = referrals.rows[0].total;
+    await client.query(
+      `INSERT INTO video_reward_state(user_id) VALUES($1) ON CONFLICT(user_id) DO NOTHING`, [uid]);
+    let state = (await client.query(
+      `SELECT * FROM video_reward_state WHERE user_id=$1 FOR UPDATE`, [uid])).rows[0];
+    // Chaque nouveau cycle après le premier exige cinq filleuls actifs supplémentaires.
+    while (state.completed_in_cycle >= 3 && activeReferrals >= state.cycle_number * 5) {
+      state = (await client.query(
+        `UPDATE video_reward_state SET cycle_number=cycle_number+1, completed_in_cycle=0, updated_at=NOW()
+         WHERE user_id=$1 RETURNING *`, [uid])).rows[0];
+    }
+    const rewards = await client.query(
+      `SELECT video_id FROM video_reward_transactions WHERE user_id=$1 AND cycle_number=$2`,
+      [uid, state.cycle_number]);
+    const earned = await client.query(
+      `SELECT COALESCE(SUM(amount_xof),0)::int AS total FROM video_reward_transactions WHERE user_id=$1 AND cycle_number=$2`,
+      [uid, state.cycle_number]);
+    await client.query("COMMIT");
+    res.json({ cycleNumber: state.cycle_number, completedInCycle: state.completed_in_cycle,
+      completedVideoIds: rewards.rows.map(x => x.video_id), earnedInCycle: earned.rows[0].total,
+      activeReferrals, unlocked: state.completed_in_cycle < 3 || activeReferrals >= state.cycle_number * 5 });
+  } catch (error) {
+    await client.query("ROLLBACK"); console.error("Video status error:", error.message);
+    res.status(500).json({ error: "Impossible de charger le programme vidéo." });
+  } finally { client.release(); }
+});
+
+app.post("/api/videos/start", requireAuth, requireActive, async (req, res) => {
+  try {
+    const videoId = String(req.body.videoId || "");
+    if (!PAID_VIDEO_IDS.includes(videoId)) return res.status(400).json({ error: "Vidéo non autorisée." });
+    const uid = req.session.userId;
+    const ref = await pool.query(`SELECT COUNT(*)::int AS total FROM users WHERE referred_by=$1 AND activation_status='active'`, [uid]);
+    await pool.query(`INSERT INTO video_reward_state(user_id) VALUES($1) ON CONFLICT(user_id) DO NOTHING`, [uid]);
+    const state = (await pool.query(`SELECT * FROM video_reward_state WHERE user_id=$1`, [uid])).rows[0];
+    if (state.completed_in_cycle >= 3) return res.status(403).json({ error: "Votre expérience vidéo est expirée ! Veuillez parrainer de nouveaux membres pour bénéficier d'une nouvelle expérience vidéo WIN CASH." });
+    if (state.completed_in_cycle > 0 && ref.rows[0].total < (state.cycle_number - 1) * 5) return res.status(403).json({ error: "Parraine cinq nouveaux membres actifs pour débloquer la prochaine expérience." });
+    const already = await pool.query(`SELECT 1 FROM video_reward_transactions WHERE user_id=$1 AND cycle_number=$2 AND video_id=$3`, [uid,state.cycle_number,videoId]);
+    if (already.rowCount) return res.status(409).json({ error: "Cette vidéo a déjà été rémunérée." });
+    const open = await pool.query(`SELECT id FROM video_watch_sessions WHERE user_id=$1 AND cycle_number=$2 AND video_id=$3 AND completed_at IS NULL`, [uid,state.cycle_number,videoId]);
+    if (open.rowCount) return res.json({ sessionId: open.rows[0].id });
+    const durationSeconds = Number(req.body.durationSeconds);
+    if (!Number.isInteger(durationSeconds) || durationSeconds < 5 || durationSeconds > 300) {
+      return res.status(400).json({ error: "Durée de vidéo invalide. Vérifiez que la vidéo dure moins de cinq minutes." });
+    }
+    const sessionId = crypto.randomUUID();
+    // Durée communiquée par le lecteur; le serveur la borne et contrôle la progression.
+    await pool.query(`INSERT INTO video_watch_sessions(id,user_id,video_id,cycle_number,expected_seconds,last_heartbeat_at)
+      VALUES($1,$2,$3,$4,$5,NOW())`, [sessionId,uid,videoId,state.cycle_number,durationSeconds]);
+    res.status(201).json({ sessionId });
+  } catch (error) { console.error("Video start error:", error.message); res.status(500).json({ error: "Impossible de démarrer cette vidéo." }); }
+});
+
+app.post("/api/videos/heartbeat", requireAuth, requireActive, async (req, res) => {
+  try {
+    const seconds = Math.max(0, Math.min(12, Number(req.body.watchedSeconds) || 0));
+    const result = await pool.query(
+      `UPDATE video_watch_sessions
+       SET watched_seconds=LEAST(expected_seconds, watched_seconds + LEAST($1,
+             GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (NOW()-COALESCE(last_heartbeat_at,started_at)))+2)::int))),
+           last_heartbeat_at=NOW()
+       WHERE id=$2 AND user_id=$3 AND completed_at IS NULL RETURNING watched_seconds,expected_seconds`,
+      [seconds,req.body.sessionId,req.session.userId]);
+    if (!result.rowCount) return res.status(404).json({ error: "Session vidéo introuvable." });
+    res.json({ ok: true, watchedSeconds: result.rows[0].watched_seconds });
+  } catch (error) { res.status(500).json({ error: "Impossible d'enregistrer la progression." }); }
+});
+
+app.post("/api/videos/complete", requireAuth, requireActive, async (req, res) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const uid = req.session.userId;
+    const session = (await client.query(
+      `SELECT * FROM video_watch_sessions WHERE id=$1 AND user_id=$2 FOR UPDATE`, [req.body.sessionId,uid])).rows[0];
+    if (!session) { await client.query("ROLLBACK"); return res.status(404).json({ error: "Session vidéo introuvable." }); }
+    if (session.completed_at) { await client.query("COMMIT"); return res.json({ ok: true, credited: false, message: "Cette vidéo a déjà été traitée." }); }
+    const minimum = Math.max(10, Math.ceil(session.expected_seconds * 0.9));
+    if (session.watched_seconds < minimum) { await client.query("ROLLBACK"); return res.status(409).json({ error: "La vidéo n'a pas été regardée suffisamment longtemps. Continuez la lecture jusqu'à la fin." }); }
+    const reward = await client.query(
+      `INSERT INTO video_reward_transactions(user_id,cycle_number,video_id,amount_xof)
+       VALUES($1,$2,$3,500) ON CONFLICT(user_id,cycle_number,video_id) DO NOTHING RETURNING id`,
+      [uid,session.cycle_number,session.video_id]);
+    if (!reward.rowCount) { await client.query("ROLLBACK"); return res.status(409).json({ error: "Cette vidéo a déjà été rémunérée." }); }
+    await client.query(`INSERT INTO wallets(user_id,balance_xof) VALUES($1,0) ON CONFLICT(user_id) DO NOTHING`, [uid]);
+    await client.query(`UPDATE wallets SET balance_xof=balance_xof+500,updated_at=NOW() WHERE user_id=$1`, [uid]);
+    await client.query(`UPDATE video_reward_state SET completed_in_cycle=completed_in_cycle+1,updated_at=NOW() WHERE user_id=$1 AND cycle_number=$2`, [uid,session.cycle_number]);
+    await client.query(`UPDATE video_watch_sessions SET completed_at=NOW() WHERE id=$1`, [session.id]);
+    await client.query("COMMIT");
+    res.json({ ok: true, credited: true, amountXof: 500, message: "Vidéo terminée : 500 FCFA crédités automatiquement." });
+  } catch (error) { await client.query("ROLLBACK"); console.error("Video reward error:", error.message); res.status(500).json({ error: "Le crédit de la récompense a échoué." }); }
+  finally { client.release(); }
+});
 
 /* =========================================
    INSTALLATION DES MODULES
