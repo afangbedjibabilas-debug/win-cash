@@ -588,6 +588,9 @@ document.querySelectorAll(".menu button").forEach(b=>{
 b.classList.toggle("active",b.dataset.page===name);
 });
 
+if(name==="overview"&&currentUser){
+loadWalletBalance().catch(error=>console.error("Actualisation du Solde Fortune :",error.message));
+}
 if(name==="paidvideos"&&currentUser){loadPaidVideoStatus();}
 if(name==="deposit"&&currentUser){
 updateDepositInfo();
@@ -1564,3 +1567,5 @@ async function completePaidVideo() {
 </script>
 </body>
 </html>
+
+                              
