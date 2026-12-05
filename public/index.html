@@ -13,95 +13,127 @@
 <meta property="og:title" content="WIN CASH – Plateforme officielle">
 <meta property="og:description" content="Découvrez WIN CASH et créez votre compte.">
 <style>
-:root{font-family:Arial,sans-serif;color:#f4f5f8;background:#080d18;--panel:#111a2a;--gold:#d9ad52;--gold2:#f4d58a;--muted:#9aa7ba;--border:#26344a}
+:root{
+  font-family:Arial,Helvetica,sans-serif;
+  color:#173b59;
+  background:#edf2f5;
+  --blue:#4d98d2;
+  --blue-dark:#1e5e91;
+  --navy:#153b5a;
+  --muted:#6d879b;
+  --panel:#ffffff;
+  --line:#dce6ed;
+  --soft:#eaf2f8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d18}
-button,input,select{font:inherit}
-button{border:0;border-radius:11px;padding:12px 15px;background:linear-gradient(120deg,#c2943c,#f0d28a);color:#111827;font-weight:800;cursor:pointer}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf2f5;color:#173b59}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:12px;padding:12px 15px;background:#4d98d2;color:#fff;font-weight:800;cursor:pointer}
 button:disabled{opacity:.55}
-button.secondary{background:#1b2940;color:white;border:1px solid #31415a}
-input,select{width:100%;padding:13px;background:#0b1423;border:1px solid #34435b;border-radius:10px;color:white}
-label{display:block;margin:13px 0 6px;color:#e8d5aa;font-weight:bold}
+button.secondary{background:#edf4f8;color:#315d7e;border:1px solid #d6e3ec}
+input,select,textarea{width:100%;padding:13px;background:#fff;border:1px solid #cbdbe6;border-radius:10px;color:#173b59}
+label{display:block;margin:13px 0 6px;color:#315d7e;font-weight:bold}
 form button{width:100%;margin-top:18px}
 .hidden{display:none!important}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.top{background:#0d1625;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
-.brand{font-size:27px;font-weight:900;letter-spacing:1px;color:var(--gold)}
-.brand small{display:block;font-size:10px;letter-spacing:3px;color:#d8dce5}
-  .brand-lockup{
-display:flex;
-align-items:center;
-gap:12px;
+.muted{color:#71899b;font-size:13px;line-height:1.6}
+.top{
+  background:#fff;padding:14px 22px;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #dce6ed;position:sticky;top:0;z-index:20;
+  box-shadow:0 2px 8px #173b590d
 }
-.site-logo{
-width:58px;
-height:58px;
-object-fit:contain;
-border-radius:50%;
-}
-
+.brand{font-size:27px;font-weight:900;letter-spacing:1px;color:#286da5}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#6e8799}
+.brand-lockup{display:flex;align-items:center;gap:12px}
+.site-logo{width:58px;height:58px;object-fit:contain;border-radius:50%}
 .africa-flags{
-  width:100%;
-  max-width:520px;
-  overflow:hidden;
-  margin-top:8px;
-  padding:5px 0;
-  perspective:500px;
+  width:100%;max-width:520px;overflow:hidden;margin-top:8px;padding:5px 0;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)
 }
-.africa-flags-track{
-  display:flex;
-  width:max-content;
-  animation:africaScroll 40s linear infinite;
-  will-change:transform;
-}
-.africa-flags-track span{
-  display:block;
-  flex:none;
-  white-space:nowrap;
-  padding-right:14px;
-  font-size:19px;
-  line-height:1.7;
-  text-shadow:0 3px 5px #000;
-  filter:drop-shadow(0 3px 2px #000);
-}
-@keyframes africaScroll{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
-@media(max-width:700px){
-  .africa-flags{max-width:360px}
-  .africa-flags-track span{font-size:17px}
-}
-  
-  .wrap{max-width:1200px;margin:22px auto;padding:0 15px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:15px}
+.africa-flags-track{display:flex;width:max-content;animation:africaScroll 40s linear infinite;will-change:transform}
+.africa-flags-track span{display:block;flex:none;white-space:nowrap;padding-right:14px;font-size:19px;line-height:1.7}
+@keyframes africaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1200px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border:1px solid #e0e8ee;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px #173b5908}
 .auth{max-width:520px;margin:35px auto}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
 .tabs button{flex:1}
-.layout{display:grid;grid-template-columns:245px 1fr;gap:16px}
-.menu{display:grid;gap:7px;margin-top:17px}
-.menu button{text-align:left;background:#172337;color:#dce3ed;border:1px solid #263750}
-.menu button.active{background:linear-gradient(110deg,#b98a35,#e8c879);color:#101725}
+.layout{display:block}
+.dashboard-head{background:#fff;border:1px solid #dce6ed;border-radius:18px;padding:16px;margin-bottom:14px}
+.dashboard-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dashboard-brand .brand{font-size:25px}
+.dashboard-brand .muted{margin:0}
+.menu{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -2px 0;padding:3px 2px 8px}
+.menu::-webkit-scrollbar,.quick-access::-webkit-scrollbar{display:none}
+.menu button{
+  flex:0 0 auto;min-width:105px;text-align:center;background:#fff;color:#52748d;
+  border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 10px;
+  font-size:13px;white-space:nowrap
+}
+.menu button.active{background:#fff;color:#2d82c4;border-bottom-color:#4d98d2}
+.page-heading{color:#173b59;margin-top:0;font-size:25px}
 .info,.notice{padding:14px;border-radius:12px;margin:10px 0;line-height:1.6}
-.info{background:#172337}
-.notice{background:#2b2417;color:#f0d69e;border:1px solid #69552c;font-size:13px}
-.page-heading{color:var(--gold2);margin-top:0}
+.info{background:#edf4f8;color:#315d7e}
+.notice{background:#fff6e4;color:#7a5a1c;border:1px solid #f0dfb7;font-size:13px}
 .grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.stat{padding:18px;border-radius:15px;background:linear-gradient(130deg,#18283d,#101a2a);border:1px solid #ffffff16}
-.stat span{display:block;color:#cbd4e2;margin-bottom:12px}
-.stat strong{font-size:21px;color:var(--gold2)}
+.stat{padding:18px;border-radius:15px;background:#f4f8fb;border:1px solid #e1eaf0}
+.stat span{display:block;color:#668198;margin-bottom:12px}
+.stat strong{font-size:21px;color:#286da5}
 .wide{grid-column:1/-1}
-.home{background:#111a2a;padding:18px;border-radius:15px;margin:16px 0;border:1px solid var(--border)}
-.schedule{background:#172337;border-radius:12px;padding:13px;margin:8px 0;display:flex;justify-content:space-between}
-.day{color:var(--gold2)}
-footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
+.home{background:#f4f8fb;padding:18px;border-radius:15px;margin:16px 0;border:1px solid #e1eaf0}
+.schedule{background:#fff;border:1px solid #e1eaf0;border-radius:12px;padding:13px;margin:8px 0;display:flex;justify-content:space-between}
+.day{color:#4d98d2}
+.quick-title{font-size:22px;color:#173b59;margin:20px 0 12px}
+.quick-access{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  background:#f1f6f9;border-radius:18px;padding:14px;margin:18px 0
+}
+.quick-tile{
+  min-width:0;min-height:112px;background:#fff;border:1px solid #e1eaf0;
+  border-radius:16px;color:#244d6b;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;padding:12px 6px;
+  font-size:13px;font-weight:700;line-height:1.25;text-align:center;
+  box-shadow:0 2px 5px #173b5908
+}
+.quick-tile:active{transform:scale(.98)}
+.quick-icon{
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:#e7f2fb;color:#438dc5;font-size:27px;line-height:1
+}
+.quick-tile.active{outline:2px solid #4d98d2;background:#f4faff}
+.bottom-nav{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:#fff;border-top:1px solid #dce6ed;padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+  box-shadow:0 -3px 12px #173b5910;justify-content:space-around
+}
+.bottom-nav button{
+  flex:1;background:transparent;color:#638198;border-radius:10px;padding:6px 3px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px
+}
+.bottom-nav button .bottom-icon{font-size:21px;line-height:1.1}
+.bottom-nav button.active{color:#3488c8;background:#f0f7fc}
+footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 @media(max-width:700px){
-.layout{grid-template-columns:1fr}
-.menu{grid-template-columns:repeat(2,minmax(0,1fr))}
-.menu button{text-align:center;font-size:12px;padding:11px 4px}
-.grid{grid-template-columns:1fr}
+  .top{padding:10px 14px}
+  .site-logo{width:46px;height:46px}
+  .brand{font-size:23px}
+  .africa-flags{max-width:100%}
+  .africa-flags-track span{font-size:17px}
+  .wrap{margin:12px auto;padding:0 10px 82px}
+  .card{padding:15px;border-radius:16px}
+  .dashboard-head{padding:12px}
+  .dashboard-brand .brand{font-size:22px}
+  .menu{gap:3px;margin-top:10px}
+  .menu button{min-width:88px;font-size:12px;padding:10px 7px}
+  .quick-access{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px}
+  .quick-tile{min-height:104px;font-size:12px;padding:9px 4px}
+  .quick-icon{width:48px;height:48px;font-size:24px}
+  .bottom-nav{display:flex}
+  .grid{grid-template-columns:1fr}
+}
+@media(min-width:701px){
+  .quick-access{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -194,34 +226,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 <section id="dashboard" class="hidden">
 <div class="layout">
 
-<aside class="card">
-<div class="brand">WIN CASH</div>
-<p class="muted">ESPACE PERSONNEL</p>
-<h3 id="welcomeName">Bienvenue</h3>
-
-<nav class="menu">
-<button data-page="overview" class="active" type="button">⌂ Tableau de bord</button>
-<button data-page="revenues" type="button">◆ Revenus</button>
-<button data-page="tasks" type="button">▤ Tâches</button>
-<button data-page="channels" type="button">▶ Nos chaînes</button>
-<button data-page="games" type="button">◎ Jeux</button> 
-  <button data-page="sport" type="button">🏆 WIN CASH SPORT</button>
-<button data-page="training" type="button">▣ Formation</button>
-<button data-page="tiktok" type="button">♪ Formation TikTok</button>
-<button data-page="design" type="button">✎ Formation Design</button>
-<button data-page="history" type="button">◷ Historique</button>
-<button data-page="profile" type="button">♙ Mon profil</button>
-<button data-page="deposit" type="button">＋ Dépôt</button>
-<button data-page="withdraw" type="button">↗ Retrait</button>
-<button data-page="referral" type="button">♧ Parrainage</button>
-<button data-page="loan" type="button">▣ Demander un prêt</button>
-<button data-page="about" type="button">ⓘ À propos</button>
-  <button data-page="support" type="button">✉ Contact / Réclamations</button>
-</nav>
-
-<br>
-<button id="logout" class="secondary" type="button" style="width:100%">Se déconnecter</button>
-</aside>
+<div class="dashboard-head">
+  <div class="dashboard-brand">
+    <div>
+      <div class="brand">WIN CASH</div>
+      <p class="muted">ESPACE PERSONNEL · <strong id="welcomeName">Bienvenue</strong></p>
+    </div>
+    <button id="logout" class="secondary" type="button">Déconnexion</button>
+  </div>
+  <nav class="menu" aria-label="Navigation principale">
+    <button data-page="overview" class="active" type="button">⌂ Accueil</button>
+    <button data-page="revenues" type="button">◆ Revenus</button>
+    <button data-page="tasks" type="button">▤ Tâches</button>
+    <button data-page="games" type="button">🎮 Jeux</button>
+    <button data-page="sport" type="button">🏆 Sport</button>
+    <button data-page="channels" type="button">▶ Chaînes</button>
+  </nav>
+</div>
 
 <section class="card">
 
@@ -240,6 +261,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 </div>
 
 <div id="overviewInfo"></div>
+
+<h3 class="quick-title">Explorer WIN CASH</h3>
+<div class="quick-access" aria-label="Toutes les rubriques WIN CASH">
+  <button class="quick-tile" data-page="channels" type="button"><span class="quick-icon">▶</span><span>Nos chaînes</span></button>
+  <button class="quick-tile" data-page="training" type="button"><span class="quick-icon">🎓</span><span>Formation</span></button>
+  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-icon">♪</span><span>Formation TikTok</span></button>
+  <button class="quick-tile" data-page="design" type="button"><span class="quick-icon">✎</span><span>Formation Design</span></button>
+  <button class="quick-tile" data-page="history" type="button"><span class="quick-icon">◷</span><span>Historique</span></button>
+  <button class="quick-tile" data-page="profile" type="button"><span class="quick-icon">♙</span><span>Mon profil</span></button>
+  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-icon">＋</span><span>Dépôt</span></button>
+  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-icon">↗</span><span>Retrait</span></button>
+  <button class="quick-tile" data-page="referral" type="button"><span class="quick-icon">♧</span><span>Parrainage</span></button>
+  <button class="quick-tile" data-page="loan" type="button"><span class="quick-icon">▣</span><span>Demander un prêt</span></button>
+  <button class="quick-tile" data-page="about" type="button"><span class="quick-icon">ⓘ</span><span>À propos</span></button>
+  <button class="quick-tile" data-page="support" type="button"><span class="quick-icon">✉</span><span>Contact / Réclamations</span></button>
+</div>
 
 <div class="home">
 <h3>Programme des activités</h3>
@@ -374,13 +411,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 <div class="card">
 <h3>Mon portefeuille WIN CASH</h3>
 <div class="info">Solde disponible : <strong id="walletBalance">0 FCFA</strong></div>
-<label for="depositCountry">Pays de paiement</label>
-<select id="depositCountry">
-<option value="">Chargement des pays disponibles...</option>
-</select>
 <div class="notice">
-<strong id="depositMinimum">Sélectionnez votre pays pour afficher le minimum.</strong>
-<p id="depositCountryInfo">Le paiement sera effectué dans la monnaie locale. Votre portefeuille reste crédité en FCFA.</p>
+<strong id="depositMinimum">Dépôt minimum : chargement...</strong>
+<p id="depositCountryInfo">Paiement dans la monnaie de votre pays.</p>
 </div>
 <label for="depositAmount" id="depositAmountLabel">Montant du dépôt</label>
 <input id="depositAmount" type="number" min="1" step="any" inputmode="decimal" placeholder="Entrez le montant">
@@ -509,6 +542,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 </div>
 </section>
 
+<nav class="bottom-nav" aria-label="Accès rapide mobile">
+  <button data-page="overview" class="active" type="button"><span class="bottom-icon">⌂</span><span>Accueil</span></button>
+  <button data-page="revenues" type="button"><span class="bottom-icon">★</span><span>Revenus</span></button>
+  <button data-page="deposit" type="button"><span class="bottom-icon">＋</span><span>Dépôt</span></button>
+  <button data-page="history" type="button"><span class="bottom-icon">◷</span><span>Historique</span></button>
+  <button data-page="overview" type="button" onclick="document.querySelector('.quick-title')?.scrollIntoView({behavior:'smooth'})"><span class="bottom-icon">▦</span><span>Menu</span></button>
+</nav>
+
 <footer>WIN CASH · Espace membre sécurisé</footer>
 </main>
 
@@ -566,7 +607,7 @@ document.querySelectorAll("[id^='page-']").forEach(p=>p.classList.add("hidden"))
 const page=$("page-"+name);
 if(page)page.classList.remove("hidden");
 
-document.querySelectorAll(".menu button").forEach(b=>{
+document.querySelectorAll("[data-page]").forEach(b=>{
 b.classList.toggle("active",b.dataset.page===name);
 });
 
@@ -920,83 +961,38 @@ async function submitWithdrawal() {
   }
       }
   
-const DEPOSIT_MINIMUMS = {
-  XOF: 3000,
-  XAF: 3000,
-  NGN: 6802,
-  GHS: 59.45,
-  GNF: 44517
+function updateDepositInfo(){
+const currency=currentUser&&currentUser.currency;
+
+const minimums={
+XOF:3000,
+XAF:3000,
+NGN:6802,
+GHS:59.45,
+GNF:44517
 };
 
-function updateDepositCurrencyInfo(currency){
-  const minimum = DEPOSIT_MINIMUMS[currency];
+const minimum=minimums[currency];
 
-  if(!minimum){
-    $("depositMinimum").textContent="Sélectionnez un pays pris en charge.";
-    $("depositCountryInfo").textContent="Choisissez votre pays dans la liste.";
-    $("depositAmount").removeAttribute("min");
-    $("depositAmount").placeholder="Entrez le montant";
-    $("depositAmountLabel").textContent="Montant du dépôt";
-    return;
-  }
-
-  $("depositMinimum").textContent =
-    "Dépôt minimum : "+minimum.toLocaleString("fr-FR")+" "+currency;
-  $("depositCountryInfo").textContent =
-    "Paiement dans votre monnaie locale. Votre Solde Fortune reste en FCFA.";
-  $("depositAmount").min=minimum;
-  $("depositAmount").placeholder="Minimum : "+minimum+" "+currency;
-  $("depositAmountLabel").textContent="Montant du dépôt ("+currency+")";
+if(!minimum){
+$("depositMinimum").textContent="Devise non prise en charge";
+$("depositCountryInfo").textContent="Veuillez contacter le support.";
+return;
 }
 
-async function updateDepositInfo(){
-  const select=$("depositCountry");
-  select.innerHTML='<option value="">Chargement des pays disponibles...</option>';
+$("depositMinimum").textContent=
+"Dépôt minimum : "+minimum.toLocaleString("fr-FR")+" "+currency;
 
-  try{
-    const d=await api("/api/payments/countries");
-    const countries=(d.countries||[]).filter(c =>
-      c.is_active===true && DEPOSIT_MINIMUMS[c.default_currency]
-    );
+$("depositCountryInfo").textContent=
+"Paiement dans votre monnaie locale. Votre Solde Fortune reste en FCFA.";
 
-    select.innerHTML='<option value="">Choisissez votre pays</option>';
-
-    countries.forEach(c=>{
-      const option=document.createElement("option");
-      option.value=c.iso_code;
-      option.textContent=(c.name||c.country_name||c.iso_code)+
-        " — "+c.default_currency;
-      select.appendChild(option);
-    });
-
-    const savedCountry=String(currentUser&&currentUser.countryCode||"").toUpperCase();
-    if(savedCountry && countries.some(c=>c.iso_code===savedCountry)){
-      select.value=savedCountry;
-      const selected=countries.find(c=>c.iso_code===savedCountry);
-      updateDepositCurrencyInfo(selected.default_currency);
-    }else{
-      updateDepositCurrencyInfo("");
-    }
-
-    select.onchange=()=>{
-      const selected=countries.find(c=>c.iso_code===select.value);
-      updateDepositCurrencyInfo(selected?selected.default_currency:"");
-    };
-  }catch(error){
-    select.innerHTML='<option value="">Pays indisponibles</option>';
-    $("depositMinimum").textContent="Impossible de charger les devises.";
-    $("depositCountryInfo").textContent=error.message;
+$("depositAmount").min=minimum;
+$("depositAmount").placeholder="Minimum : "+minimum+" "+currency;
+$("depositAmountLabel").textContent="Montant du dépôt ("+currency+")";
   }
-}
 async function beginDeposit(){
 const button=$("startDeposit");
 const amount=Number($("depositAmount").value);
-const country=$("depositCountry").value;
-
-if(!country){
-showDepositMessage("Veuillez sélectionner votre pays de paiement.");
-return;
-}
 
 if(!Number.isFinite(amount)||amount<=0){
 showDepositMessage("Veuillez entrer un montant valide dans votre monnaie locale.");
@@ -1009,7 +1005,7 @@ showDepositMessage("Préparation du paiement SASPAY...");
 try{
 const d=await api("/api/payments/deposit",{
 method:"POST",
-body:JSON.stringify({amount,country})
+body:JSON.stringify({amount})
 });
 
 if(!d.checkoutUrl||!d.paymentId){
@@ -1017,8 +1013,6 @@ throw new Error("Lien de paiement SASPAY invalide.");
 }
 
 currentDepositId=d.paymentId;
-if(d.countryCode) currentUser.countryCode=d.countryCode;
-if(d.currency) currentUser.currency=d.currency;
 sessionStorage.setItem("wincash_deposit_payment_id",currentDepositId);
 window.location.href=d.checkoutUrl;
 
@@ -1175,8 +1169,13 @@ alert(e.message);
 $("showLogin").addEventListener("click",()=>show("login"));
 $("showRegister").addEventListener("click",()=>show("register"));
 
-document.querySelectorAll(".menu button").forEach(b=>{
-b.addEventListener("click",()=>openPage(b.dataset.page));
+document.querySelectorAll("[data-page]").forEach(b=>{
+b.addEventListener("click",()=>{
+  openPage(b.dataset.page);
+  document.querySelectorAll("[data-page]").forEach(item=>{
+    item.classList.toggle("active",item===b);
+  });
+});
 });
 
 $("startDeposit").addEventListener("click",beginDeposit);
