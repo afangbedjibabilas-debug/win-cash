@@ -103,6 +103,44 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 .menu button{text-align:center;font-size:12px;padding:11px 4px}
 .grid{grid-template-columns:1fr}
 }
+
+
+/* WIN CASH — interface moderne inspirée des plateformes sportives */
+.layout{display:block}
+.dashboard-head{background:linear-gradient(135deg,#111d31,#17243a);border:1px solid #2a3b55;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 12px 30px #0003}
+.dashboard-brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dashboard-brand .brand{font-size:25px}
+.dashboard-brand .muted{margin:5px 0 0}
+.menu{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;margin-top:14px;padding:3px 1px 8px;scrollbar-width:none}
+.menu::-webkit-scrollbar,.quick-access::-webkit-scrollbar{display:none}
+.menu button{flex:0 0 auto;text-align:center;background:#1b2b43;color:#e8edf6;border:1px solid #344760;border-radius:12px;padding:11px 14px;font-size:13px}
+.menu button.active{background:linear-gradient(120deg,#c2943c,#f0d28a);color:#101725;border-color:#e4c477}
+.quick-title{margin:22px 4px 10px;color:var(--gold2);font-size:18px}
+.quick-access{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 0}
+.quick-tile{padding:0;min-width:0;overflow:hidden;background:#17263c;border:1px solid #2d405a;border-radius:14px;color:#eef3fb;display:flex;flex-direction:column;align-items:stretch;box-shadow:0 7px 16px #0003;transition:transform .18s,border-color .18s}
+.quick-tile:active{transform:scale(.97)}
+.quick-art{height:100px;display:flex;align-items:center;justify-content:center;font-size:43px;background:radial-gradient(circle at 50% 25%,#344d70,#17263c 72%);border-bottom:1px solid #ffffff12}
+.quick-label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 5px;font-size:12px;font-weight:800;line-height:1.2}
+.art-home{background:linear-gradient(135deg,#243e5f,#17263c)}.art-revenue{background:linear-gradient(135deg,#574321,#17263c)}.art-tasks{background:linear-gradient(135deg,#234b55,#17263c)}.art-channels{background:linear-gradient(135deg,#4c315f,#17263c)}.art-videos{background:linear-gradient(135deg,#6a3b32,#17263c)}.art-games{background:linear-gradient(135deg,#394d79,#17263c)}.art-sport{background:linear-gradient(135deg,#245b47,#17263c)}.art-training{background:linear-gradient(135deg,#4e4b75,#17263c)}.art-tiktok{background:linear-gradient(135deg,#4a344f,#17263c)}.art-design{background:linear-gradient(135deg,#69445c,#17263c)}.art-history{background:linear-gradient(135deg,#40546a,#17263c)}.art-profile{background:linear-gradient(135deg,#38506b,#17263c)}.art-deposit{background:linear-gradient(135deg,#65502b,#17263c)}.art-withdraw{background:linear-gradient(135deg,#2c5260,#17263c)}.art-referral{background:linear-gradient(135deg,#315b48,#17263c)}.art-loan{background:linear-gradient(135deg,#4e5361,#17263c)}.art-about{background:linear-gradient(135deg,#3d4e69,#17263c)}.art-support{background:linear-gradient(135deg,#31556a,#17263c)}
+.news3d-section{max-width:1200px;margin:14px auto 20px;padding:0 2px}
+.news3d-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.news3d-heading h2{font-size:18px;letter-spacing:.5px;color:var(--gold2);margin:0}
+.news3d-heading span{font-size:10px;font-weight:900;color:#172337;background:linear-gradient(120deg,#c2943c,#f0d28a);padding:7px 10px;border-radius:20px}
+.news3d-stage{height:300px;position:relative;perspective:1100px;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at center,#263b59 0%,#142137 62%,#0d1728 100%);display:flex;align-items:center;justify-content:center;isolation:isolate;border:1px solid #2a3c56}
+.news3d-track{position:relative;width:196px;height:252px;transform-style:preserve-3d;animation:winNewsSpin 21s linear infinite}
+.news3d-stage:hover .news3d-track,.news3d-stage:focus-within .news3d-track{animation-play-state:paused}
+.news3d-card{position:absolute;inset:0;width:196px;height:252px;overflow:hidden;border-radius:16px;background:#17263c;border:1px solid #43536b;box-shadow:0 12px 26px #0008;backface-visibility:hidden;text-decoration:none;color:#f2f5fa;display:flex;flex-direction:column}
+.news3d-card:nth-child(1){transform:rotateY(0deg) translateZ(178px)}.news3d-card:nth-child(2){transform:rotateY(120deg) translateZ(178px)}.news3d-card:nth-child(3){transform:rotateY(240deg) translateZ(178px)}
+.news3d-card img{width:100%;height:142px;object-fit:cover;display:block;background:#263b59}
+.news3d-copy{padding:10px 11px;display:flex;flex:1;flex-direction:column;gap:6px}
+.news3d-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:900;color:var(--gold2)}.news3d-title{font-size:13px;font-weight:800;line-height:1.25}.news3d-cta{margin-top:auto;font-size:11px;color:#111827;background:linear-gradient(120deg,#c2943c,#f0d28a);border-radius:8px;padding:7px 9px;align-self:flex-start;font-weight:900}
+.news3d-hint{text-align:center;color:var(--muted);font-size:11px;margin:8px 0 0}
+@keyframes winNewsSpin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
+.bottom-nav{display:none}
+@media(max-width:700px){.top{padding:10px 14px}.site-logo{width:46px;height:46px}.brand{font-size:23px}.africa-flags{max-width:100%}.africa-flags-track span{font-size:17px}.wrap{margin:12px auto;padding:0 10px 88px}.card{padding:15px;border-radius:16px}.dashboard-head{padding:12px}.dashboard-brand .brand{font-size:22px}.menu{gap:6px;margin-top:10px}.menu button{font-size:12px;padding:10px 12px}.quick-access{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:8px 0}.quick-tile{min-height:0;font-size:12px;padding:0}.quick-art{height:82px;font-size:36px}.quick-label{padding:8px 4px 9px;min-height:42px}.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#0d1728;border-top:1px solid #2a3b55;padding:7px 5px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px #0005;justify-content:space-around}.bottom-nav button{flex:1;background:transparent;color:#aebbd0;border-radius:10px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}.bottom-nav button .bottom-icon{font-size:21px;line-height:1.1}.bottom-nav button.active{color:#111827;background:linear-gradient(120deg,#c2943c,#f0d28a)}.news3d-section{margin:12px auto 16px;padding:0}.news3d-heading h2{font-size:16px}.news3d-stage{height:285px}.news3d-track{width:184px;height:238px}.news3d-card{width:184px;height:238px}.news3d-card:nth-child(1){transform:rotateY(0deg) translateZ(165px)}.news3d-card:nth-child(2){transform:rotateY(120deg) translateZ(165px)}.news3d-card:nth-child(3){transform:rotateY(240deg) translateZ(165px)}.news3d-card img{height:132px}.news3d-title{font-size:12px}}
+@media(min-width:701px){.quick-access{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.news3d-track{animation:none;transform:rotateY(-12deg)}}
+
 </style>
 </head>
 <body>
@@ -128,6 +166,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 </header>
   
 <main class="wrap">
+
+<section class="news3d-section" aria-label="Actualités et vidéos WIN CASH">
+  <div class="news3d-heading"><h2>ACTUALITÉS &amp; VIDÉOS</h2><span>À LA UNE</span></div>
+  <div class="news3d-stage"><div class="news3d-track">
+    <a class="news3d-card" href="https://www.basketsession.com/NBA/victor-wembanyama-carton-76ers-elimines/" target="_blank" rel="noopener noreferrer"><img src="https://s.hdnux.com/photos/01/63/44/77/30298074/3/rawImage.jpg" alt="Actualité basket" loading="lazy"><div class="news3d-copy"><span class="news3d-tag">NBA · Actualité</span><span class="news3d-title">Victor Wembanyama : le carton face aux 76ers</span><span class="news3d-cta">Lire l’article ↗</span></div></a>
+    <a class="news3d-card" href="https://www.fcbarcelona.fr/fr/football/equipe-premiere/actualites/4618367/communique-medical-de-lamine-yamal" target="_blank" rel="noopener noreferrer"><img src="https://www.fcbarcelona.com/photo-resources/2026/12/02/9c9955ba-b5f6-41df-a2ab-0f6a5fbc17bb/_MGA2421.jpg?height=750&amp;width=1200" alt="Actualité football" loading="lazy"><div class="news3d-copy"><span class="news3d-tag">Football · Actualité</span><span class="news3d-title">Les dernières actualités du football</span><span class="news3d-cta">Lire l’article ↗</span></div></a>
+    <a class="news3d-card" href="https://www.youtube.com/watch?v=w4nnSDijcA0" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/w4nnSDijcA0/hqdefault.jpg" alt="Aperçu vidéo YouTube" loading="lazy"><div class="news3d-copy"><span class="news3d-tag">Vidéo · YouTube</span><span class="news3d-title">La vidéo à découvrir</span><span class="news3d-cta">Regarder la vidéo ▶</span></div></a>
+  </div></div><p class="news3d-hint">Les actualités défilent automatiquement · Touchez une carte pour ouvrir le contenu</p>
+</section>
+
 
 <section id="auth" class="card auth">
   <img src="/wincash-presentation.gif"
@@ -193,37 +241,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 
 <section id="dashboard" class="hidden">
 <div class="layout">
-
-<aside class="card">
-<div class="brand">WIN CASH</div>
-<p class="muted">ESPACE PERSONNEL</p>
-<h3 id="welcomeName">Bienvenue</h3>
-
-<nav class="menu">
-<button data-page="overview" class="active" type="button">⌂ Tableau de bord</button>
-<button data-page="revenues" type="button">◆ Revenus</button>
-<button data-page="tasks" type="button">▤ Tâches</button>
-<button data-page="channels" type="button">▶ Nos chaînes</button>
-<button data-page="paidvideos" type="button">▶ Vidéos rémunérées</button>
-<button data-page="games" type="button">◎ Jeux</button> 
-  <button data-page="sport" type="button">🏆 WIN CASH SPORT</button>
-<button data-page="training" type="button">▣ Formation</button>
-<button data-page="tiktok" type="button">♪ Formation TikTok</button>
-<button data-page="design" type="button">✎ Formation Design</button>
-<button data-page="history" type="button">◷ Historique</button>
-<button data-page="profile" type="button">♙ Mon profil</button>
-<button data-page="deposit" type="button">＋ Dépôt</button>
-<button data-page="withdraw" type="button">↗ Retrait</button>
-<button data-page="referral" type="button">♧ Parrainage</button>
-<button data-page="loan" type="button">▣ Demander un prêt</button>
-<button data-page="about" type="button">ⓘ À propos</button>
-  <button data-page="support" type="button">✉ Contact / Réclamations</button>
-</nav>
-
-<br>
-<button id="logout" class="secondary" type="button" style="width:100%">Se déconnecter</button>
-</aside>
-
+<div class="dashboard-head">
+  <div class="dashboard-brand"><div><div class="brand">WIN CASH</div><p class="muted">ESPACE PERSONNEL · <strong id="welcomeName">Bienvenue</strong></p></div><button id="logout" class="secondary" type="button">Déconnexion</button></div>
+  <nav class="menu" aria-label="Navigation principale">
+    <button data-page="overview" class="active" type="button">⌂ Accueil</button><button data-page="revenues" type="button">◆ Revenus</button><button data-page="tasks" type="button">▤ Tâches</button><button data-page="channels" type="button">▶ Chaînes</button><button data-page="paidvideos" type="button">▶ Vidéos rémunérées</button><button data-page="games" type="button">🎮 Jeux</button><button data-page="sport" type="button">🏆 Sport</button>
+  </nav>
+</div>
 <section class="card">
 
 <div id="page-overview">
@@ -241,6 +264,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 </div>
 
 <div id="overviewInfo"></div>
+
+<h3 class="quick-title">Explorer WIN CASH</h3>
+<div class="quick-access" aria-label="Toutes les rubriques WIN CASH">
+  <button class="quick-tile" data-page="overview" type="button"><span class="quick-art art-home">🏠</span><span class="quick-label">Tableau de bord</span></button>
+  <button class="quick-tile" data-page="revenues" type="button"><span class="quick-art art-revenue">💰</span><span class="quick-label">Revenus</span></button>
+  <button class="quick-tile" data-page="tasks" type="button"><span class="quick-art art-tasks">📋</span><span class="quick-label">Tâches</span></button>
+  <button class="quick-tile" data-page="channels" type="button"><span class="quick-art art-channels">▶️</span><span class="quick-label">Nos chaînes</span></button>
+  <button class="quick-tile" data-page="paidvideos" type="button"><span class="quick-art art-videos">🎬</span><span class="quick-label">Vidéos rémunérées</span></button>
+  <button class="quick-tile" data-page="games" type="button"><span class="quick-art art-games">🎮</span><span class="quick-label">Jeux</span></button>
+  <button class="quick-tile" data-page="sport" type="button"><span class="quick-art art-sport">⚽</span><span class="quick-label">WIN CASH SPORT</span></button>
+  <button class="quick-tile" data-page="training" type="button"><span class="quick-art art-training">🎓</span><span class="quick-label">Formation</span></button>
+  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-art art-tiktok">♪</span><span class="quick-label">Formation TikTok</span></button>
+  <button class="quick-tile" data-page="design" type="button"><span class="quick-art art-design">🎨</span><span class="quick-label">Formation Design</span></button>
+  <button class="quick-tile" data-page="history" type="button"><span class="quick-art art-history">🕘</span><span class="quick-label">Historique</span></button>
+  <button class="quick-tile" data-page="profile" type="button"><span class="quick-art art-profile">👤</span><span class="quick-label">Mon profil</span></button>
+  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-art art-deposit">💳</span><span class="quick-label">Dépôt</span></button>
+  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-art art-withdraw">🏧</span><span class="quick-label">Retrait</span></button>
+  <button class="quick-tile" data-page="referral" type="button"><span class="quick-art art-referral">🤝</span><span class="quick-label">Parrainage</span></button>
+  <button class="quick-tile" data-page="loan" type="button"><span class="quick-art art-loan">🏦</span><span class="quick-label">Demander un prêt</span></button>
+  <button class="quick-tile" data-page="about" type="button"><span class="quick-art art-about">ℹ️</span><span class="quick-label">À propos</span></button>
+  <button class="quick-tile" data-page="support" type="button"><span class="quick-art art-support">💬</span><span class="quick-label">Contact / Réclamations</span></button>
+</div>
 
 <div class="home">
 <h3>Programme des activités</h3>
@@ -524,6 +569,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
   </div>
         </div>
 </section>
+<nav class="bottom-nav" aria-label="Accès rapide mobile">
+  <button data-page="overview" class="active" type="button"><span class="bottom-icon">⌂</span><span>Accueil</span></button>
+  <button data-page="revenues" type="button"><span class="bottom-icon">★</span><span>Revenus</span></button>
+  <button data-page="deposit" type="button"><span class="bottom-icon">＋</span><span>Dépôt</span></button>
+  <button data-page="history" type="button"><span class="bottom-icon">◷</span><span>Historique</span></button>
+  <button type="button" onclick="document.querySelector('.quick-title')?.scrollIntoView({behavior:'smooth'})"><span class="bottom-icon">▦</span><span>Menu</span></button>
+</nav>
+
 </div>
 </section>
 
@@ -584,7 +637,7 @@ document.querySelectorAll("[id^='page-']").forEach(p=>p.classList.add("hidden"))
 const page=$("page-"+name);
 if(page)page.classList.remove("hidden");
 
-document.querySelectorAll(".menu button").forEach(b=>{
+document.querySelectorAll("[data-page]").forEach(b=>{
 b.classList.toggle("active",b.dataset.page===name);
 });
 
@@ -1197,7 +1250,7 @@ alert(e.message);
 $("showLogin").addEventListener("click",()=>show("login"));
 $("showRegister").addEventListener("click",()=>show("register"));
 
-document.querySelectorAll(".menu button").forEach(b=>{
+document.querySelectorAll("[data-page]").forEach(b=>{
 b.addEventListener("click",()=>openPage(b.dataset.page));
 });
 
@@ -1567,5 +1620,3 @@ async function completePaidVideo() {
 </script>
 </body>
 </html>
-
-                              
