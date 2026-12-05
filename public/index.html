@@ -90,17 +90,42 @@ form button{width:100%;margin-top:18px}
   background:#f1f6f9;border-radius:18px;padding:14px;margin:18px 0
 }
 .quick-tile{
-  min-width:0;min-height:112px;background:#fff;border:1px solid #e1eaf0;
-  border-radius:16px;color:#244d6b;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:9px;padding:12px 6px;
-  font-size:13px;font-weight:700;line-height:1.25;text-align:center;
-  box-shadow:0 2px 5px #173b5908
+  min-width:0;overflow:hidden;background:#fff;border:1px solid #e1eaf0;
+  border-radius:17px;color:#244d6b;display:flex;flex-direction:column;
+  align-items:stretch;gap:0;padding:0;font-size:13px;font-weight:700;
+  line-height:1.25;text-align:center;box-shadow:0 2px 6px #173b5910
 }
 .quick-tile:active{transform:scale(.98)}
-.quick-icon{
-  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
-  background:#e7f2fb;color:#438dc5;font-size:27px;line-height:1
+.quick-art{
+  position:relative;height:104px;width:100%;display:grid;place-items:center;
+  overflow:hidden;color:#fff;font-size:46px;isolation:isolate;
+  text-shadow:0 3px 7px #102f4b70
 }
+.quick-art:before,.quick-art:after{
+  content:"";position:absolute;border-radius:50%;z-index:-1;
+  background:#ffffff24
+}
+.quick-art:before{width:100px;height:100px;right:-25px;top:-38px}
+.quick-art:after{width:65px;height:65px;left:-20px;bottom:-28px}
+.quick-art span{filter:drop-shadow(0 4px 5px #153b5a55)}
+.art-home{background:linear-gradient(135deg,#2f85c7,#173e75)}
+.art-revenue{background:linear-gradient(135deg,#2c9e9a,#17617a)}
+.art-tasks{background:linear-gradient(135deg,#7186d8,#354e9b)}
+.art-channels{background:linear-gradient(135deg,#d94f6d,#8d2e68)}
+.art-games{background:linear-gradient(135deg,#8861d5,#44318d)}
+.art-sport{background:linear-gradient(135deg,#269e83,#17604f)}
+.art-training{background:linear-gradient(135deg,#e5a642,#a65c28)}
+.art-tiktok{background:linear-gradient(135deg,#26374d,#111827)}
+.art-design{background:linear-gradient(135deg,#bd65c9,#673f9e)}
+.art-history{background:linear-gradient(135deg,#5e8ea8,#31566f)}
+.art-profile{background:linear-gradient(135deg,#5399ce,#28618d)}
+.art-deposit{background:linear-gradient(135deg,#2ba77d,#17674e)}
+.art-withdraw{background:linear-gradient(135deg,#4889c9,#245181)}
+.art-referral{background:linear-gradient(135deg,#e18a55,#a84e36)}
+.art-loan{background:linear-gradient(135deg,#6d8c9e,#3d5a6e)}
+.art-about{background:linear-gradient(135deg,#7a91a8,#465b76)}
+.art-support{background:linear-gradient(135deg,#4b9cb4,#28627f)}
+.quick-label{display:block;padding:11px 5px 12px;min-height:43px}
 .quick-tile.active{outline:2px solid #4d98d2;background:#f4faff}
 .bottom-nav{
   display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;
@@ -127,8 +152,8 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
   .menu{gap:3px;margin-top:10px}
   .menu button{min-width:88px;font-size:12px;padding:10px 7px}
   .quick-access{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px}
-  .quick-tile{min-height:104px;font-size:12px;padding:9px 4px}
-  .quick-icon{width:48px;height:48px;font-size:24px}
+  .quick-tile{min-height:0;font-size:12px;padding:0}
+  .quick-art{height:88px;font-size:39px}.quick-label{padding:9px 4px 10px;min-height:40px}
   .bottom-nav{display:flex}
   .grid{grid-template-columns:1fr}
 }
@@ -264,18 +289,23 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 
 <h3 class="quick-title">Explorer WIN CASH</h3>
 <div class="quick-access" aria-label="Toutes les rubriques WIN CASH">
-  <button class="quick-tile" data-page="channels" type="button"><span class="quick-icon">▶</span><span>Nos chaînes</span></button>
-  <button class="quick-tile" data-page="training" type="button"><span class="quick-icon">🎓</span><span>Formation</span></button>
-  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-icon">♪</span><span>Formation TikTok</span></button>
-  <button class="quick-tile" data-page="design" type="button"><span class="quick-icon">✎</span><span>Formation Design</span></button>
-  <button class="quick-tile" data-page="history" type="button"><span class="quick-icon">◷</span><span>Historique</span></button>
-  <button class="quick-tile" data-page="profile" type="button"><span class="quick-icon">♙</span><span>Mon profil</span></button>
-  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-icon">＋</span><span>Dépôt</span></button>
-  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-icon">↗</span><span>Retrait</span></button>
-  <button class="quick-tile" data-page="referral" type="button"><span class="quick-icon">♧</span><span>Parrainage</span></button>
-  <button class="quick-tile" data-page="loan" type="button"><span class="quick-icon">▣</span><span>Demander un prêt</span></button>
-  <button class="quick-tile" data-page="about" type="button"><span class="quick-icon">ⓘ</span><span>À propos</span></button>
-  <button class="quick-tile" data-page="support" type="button"><span class="quick-icon">✉</span><span>Contact / Réclamations</span></button>
+  <button class="quick-tile" data-page="overview" type="button"><span class="quick-art art-home"><span>🏠</span></span><span class="quick-label">Tableau de bord</span></button>
+  <button class="quick-tile" data-page="revenues" type="button"><span class="quick-art art-revenue"><span>💰</span></span><span class="quick-label">Revenus</span></button>
+  <button class="quick-tile" data-page="tasks" type="button"><span class="quick-art art-tasks"><span>📋</span></span><span class="quick-label">Tâches</span></button>
+  <button class="quick-tile" data-page="channels" type="button"><span class="quick-art art-channels"><span>▶️</span></span><span class="quick-label">Nos chaînes</span></button>
+  <button class="quick-tile" data-page="games" type="button"><span class="quick-art art-games"><span>🎮</span></span><span class="quick-label">Jeux</span></button>
+  <button class="quick-tile" data-page="sport" type="button"><span class="quick-art art-sport"><span>⚽</span></span><span class="quick-label">WIN CASH SPORT</span></button>
+  <button class="quick-tile" data-page="training" type="button"><span class="quick-art art-training"><span>🎓</span></span><span class="quick-label">Formation</span></button>
+  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-art art-tiktok"><span>♪</span></span><span class="quick-label">Formation TikTok</span></button>
+  <button class="quick-tile" data-page="design" type="button"><span class="quick-art art-design"><span>🎨</span></span><span class="quick-label">Formation Design</span></button>
+  <button class="quick-tile" data-page="history" type="button"><span class="quick-art art-history"><span>🕘</span></span><span class="quick-label">Historique</span></button>
+  <button class="quick-tile" data-page="profile" type="button"><span class="quick-art art-profile"><span>👤</span></span><span class="quick-label">Mon profil</span></button>
+  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-art art-deposit"><span>💳</span></span><span class="quick-label">Dépôt</span></button>
+  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-art art-withdraw"><span>🏧</span></span><span class="quick-label">Retrait</span></button>
+  <button class="quick-tile" data-page="referral" type="button"><span class="quick-art art-referral"><span>🤝</span></span><span class="quick-label">Parrainage</span></button>
+  <button class="quick-tile" data-page="loan" type="button"><span class="quick-art art-loan"><span>🏦</span></span><span class="quick-label">Demander un prêt</span></button>
+  <button class="quick-tile" data-page="about" type="button"><span class="quick-art art-about"><span>ℹ️</span></span><span class="quick-label">À propos</span></button>
+  <button class="quick-tile" data-page="support" type="button"><span class="quick-art art-support"><span>💬</span></span><span class="quick-label">Contact / Réclamations</span></button>
 </div>
 
 <div class="home">
