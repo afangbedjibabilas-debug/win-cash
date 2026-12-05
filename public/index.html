@@ -194,6 +194,29 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 }
 @media(prefers-reduced-motion:reduce){.news3d-track{animation:none;transform:rotateY(-12deg)}}
 
+
+/* Cartes photographiques naturelles des rubriques */
+.quick-art{height:112px;width:100%;position:relative;display:block;overflow:hidden;background:#dce8f0}
+.quick-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease}
+.quick-tile:hover .quick-art img{transform:scale(1.06)}
+.quick-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#102d4770);pointer-events:none}
+.quick-art .photo-mark{position:absolute;right:9px;bottom:8px;z-index:1;color:#fff;font-size:20px;text-shadow:0 2px 6px #0008}
+.quick-label{display:block;padding:10px 5px 12px;min-height:43px;font-weight:800;color:#244d6b}
+.video-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+.video-feature-card{overflow:hidden;border:1px solid #dce6ed;border-radius:15px;background:#fff}
+.video-feature-card img{width:100%;height:145px;object-fit:cover;display:block}
+.video-feature-card .video-feature-copy{padding:12px}
+.video-feature-card h3{font-size:15px;line-height:1.3;margin:0 0 7px;color:#173b59}
+.video-feature-card p{font-size:12px;line-height:1.5;color:#6d879b;margin:0}
+.video-pill{display:inline-block;margin-top:9px;background:#eaf2f8;color:#2c76ad;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:900}
+.video-notice{padding:14px;background:#fff6e4;border:1px solid #f0dfb7;border-radius:12px;color:#76571e;font-size:13px;line-height:1.55;margin:14px 0}
+@media(max-width:700px){
+ .quick-art{height:92px}
+ .video-feature{grid-template-columns:1fr}
+ .video-feature-card{display:grid;grid-template-columns:116px minmax(0,1fr);min-height:116px}
+ .video-feature-card img{height:100%;min-height:116px}
+}
+
 </style>
 </head>
 <body>
@@ -334,6 +357,7 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
     <button data-page="overview" class="active" type="button">⌂ Accueil</button>
     <button data-page="revenues" type="button">◆ Revenus</button>
     <button data-page="tasks" type="button">▤ Tâches</button>
+    <button data-page="videos" type="button">▶ Vidéos rémunérées</button>
     <button data-page="games" type="button">🎮 Jeux</button>
     <button data-page="sport" type="button">🏆 Sport</button>
     <button data-page="channels" type="button">▶ Chaînes</button>
@@ -360,23 +384,24 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 
 <h3 class="quick-title">Explorer WIN CASH</h3>
 <div class="quick-access" aria-label="Toutes les rubriques WIN CASH">
-  <button class="quick-tile" data-page="overview" type="button"><span class="quick-art art-home"><span>🏠</span></span><span class="quick-label">Tableau de bord</span></button>
-  <button class="quick-tile" data-page="revenues" type="button"><span class="quick-art art-revenue"><span>💰</span></span><span class="quick-label">Revenus</span></button>
-  <button class="quick-tile" data-page="tasks" type="button"><span class="quick-art art-tasks"><span>📋</span></span><span class="quick-label">Tâches</span></button>
-  <button class="quick-tile" data-page="channels" type="button"><span class="quick-art art-channels"><span>▶️</span></span><span class="quick-label">Nos chaînes</span></button>
-  <button class="quick-tile" data-page="games" type="button"><span class="quick-art art-games"><span>🎮</span></span><span class="quick-label">Jeux</span></button>
-  <button class="quick-tile" data-page="sport" type="button"><span class="quick-art art-sport"><span>⚽</span></span><span class="quick-label">WIN CASH SPORT</span></button>
-  <button class="quick-tile" data-page="training" type="button"><span class="quick-art art-training"><span>🎓</span></span><span class="quick-label">Formation</span></button>
-  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-art art-tiktok"><span>♪</span></span><span class="quick-label">Formation TikTok</span></button>
-  <button class="quick-tile" data-page="design" type="button"><span class="quick-art art-design"><span>🎨</span></span><span class="quick-label">Formation Design</span></button>
-  <button class="quick-tile" data-page="history" type="button"><span class="quick-art art-history"><span>🕘</span></span><span class="quick-label">Historique</span></button>
-  <button class="quick-tile" data-page="profile" type="button"><span class="quick-art art-profile"><span>👤</span></span><span class="quick-label">Mon profil</span></button>
-  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-art art-deposit"><span>💳</span></span><span class="quick-label">Dépôt</span></button>
-  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-art art-withdraw"><span>🏧</span></span><span class="quick-label">Retrait</span></button>
-  <button class="quick-tile" data-page="referral" type="button"><span class="quick-art art-referral"><span>🤝</span></span><span class="quick-label">Parrainage</span></button>
-  <button class="quick-tile" data-page="loan" type="button"><span class="quick-art art-loan"><span>🏦</span></span><span class="quick-label">Demander un prêt</span></button>
-  <button class="quick-tile" data-page="about" type="button"><span class="quick-art art-about"><span>ℹ️</span></span><span class="quick-label">À propos</span></button>
-  <button class="quick-tile" data-page="support" type="button"><span class="quick-art art-support"><span>💬</span></span><span class="quick-label">Contact / Réclamations</span></button>
+  <button class="quick-tile" data-page="overview" type="button"><span class="quick-art art-home"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Espace de travail" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Tableau de bord</span></button>
+  <button class="quick-tile" data-page="revenues" type="button"><span class="quick-art art-revenue"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Gestion des revenus" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Revenus</span></button>
+  <button class="quick-tile" data-page="tasks" type="button"><span class="quick-art art-tasks"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Organisation des tâches" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Tâches</span></button>
+  <button class="quick-tile" data-page="videos" type="button"><span class="quick-art art-videos"><img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Regarder une vidéo" loading="lazy"><span class="photo-mark">▶</span></span><span class="quick-label">Vidéos rémunérées</span></button>
+  <button class="quick-tile" data-page="channels" type="button"><span class="quick-art art-channels"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Création de contenu vidéo" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Nos chaînes</span></button>
+  <button class="quick-tile" data-page="games" type="button"><span class="quick-art art-games"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Jeux vidéo" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Jeux</span></button>
+  <button class="quick-tile" data-page="sport" type="button"><span class="quick-art art-sport"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Sport" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">WIN CASH SPORT</span></button>
+  <button class="quick-tile" data-page="training" type="button"><span class="quick-art art-training"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Formation" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Formation</span></button>
+  <button class="quick-tile" data-page="tiktok" type="button"><span class="quick-art art-tiktok"><img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Réseaux sociaux" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Formation TikTok</span></button>
+  <button class="quick-tile" data-page="design" type="button"><span class="quick-art art-design"><img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Design numérique" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Formation Design</span></button>
+  <button class="quick-tile" data-page="history" type="button"><span class="quick-art art-history"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Documents et historique" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Historique</span></button>
+  <button class="quick-tile" data-page="profile" type="button"><span class="quick-art art-profile"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Profil utilisateur" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Mon profil</span></button>
+  <button class="quick-tile" data-page="deposit" type="button"><span class="quick-art art-deposit"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Paiement sécurisé" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Dépôt</span></button>
+  <button class="quick-tile" data-page="withdraw" type="button"><span class="quick-art art-withdraw"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Retrait d'argent" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Retrait</span></button>
+  <button class="quick-tile" data-page="referral" type="button"><span class="quick-art art-referral"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375b481?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Équipe et parrainage" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Parrainage</span></button>
+  <button class="quick-tile" data-page="loan" type="button"><span class="quick-art art-loan"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Services financiers" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Demander un prêt</span></button>
+  <button class="quick-tile" data-page="about" type="button"><span class="quick-art art-about"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Entreprise" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">À propos</span></button>
+  <button class="quick-tile" data-page="support" type="button"><span class="quick-art art-support"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Service client" loading="lazy"><span class="photo-mark">✦</span></span><span class="quick-label">Contact / Réclamations</span></button>
 </div>
 
 <div class="home">
@@ -399,6 +424,26 @@ footer{text-align:center;color:#71899b;font-size:12px;margin:25px}
 <div id="page-tasks" class="hidden">
 <h2 class="page-heading">Mes tâches</h2>
 <div class="notice">Les tâches quotidiennes seront activées après leur programmation.</div>
+</div>
+
+
+<div id="page-videos" class="hidden">
+  <h2 class="page-heading">▶ Regarder des vidéos et gagner des revenus</h2>
+  <p class="muted">Découvrez ici les vidéos proposées par WIN CASH et les conditions de participation.</p>
+  <div class="video-notice">
+    <strong>Activation en préparation</strong><br>
+    Les vidéos rémunérées ne sont pas encore ouvertes. Les récompenses seront affichées et créditées uniquement après la mise en place de la validation sécurisée des visionnages.
+  </div>
+  <div class="video-feature">
+    <article class="video-feature-card">
+      <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Personne qui regarde une vidéo sur un écran" loading="lazy">
+      <div class="video-feature-copy"><h3>Vidéos à regarder</h3><p>Les vidéos disponibles et leur durée seront publiées dans cette rubrique.</p><span class="video-pill">BIENTÔT DISPONIBLE</span></div>
+    </article>
+    <article class="video-feature-card">
+      <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&amp;fit=crop&amp;w=800&amp;q=82" alt="Suivi des gains et des récompenses" loading="lazy">
+      <div class="video-feature-copy"><h3>Vos récompenses</h3><p>Consultez les gains validés après chaque visionnage éligible.</p><span class="video-pill">SUIVI DES GAINS</span></div>
+    </article>
+  </div>
 </div>
 
 <div id="page-channels" class="hidden">
