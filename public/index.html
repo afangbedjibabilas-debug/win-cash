@@ -374,9 +374,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:25px}
 <div class="card">
 <h3>Mon portefeuille WIN CASH</h3>
 <div class="info">Solde disponible : <strong id="walletBalance">0 FCFA</strong></div>
+<label for="depositCountry">Pays de paiement</label>
+<select id="depositCountry">
+<option value="">Chargement des pays disponibles...</option>
+</select>
 <div class="notice">
-<strong id="depositMinimum">Dépôt minimum : chargement...</strong>
-<p id="depositCountryInfo">Paiement dans la monnaie de votre pays.</p>
+<strong id="depositMinimum">Sélectionnez votre pays pour afficher le minimum.</strong>
+<p id="depositCountryInfo">Le paiement sera effectué dans la monnaie locale. Votre portefeuille reste crédité en FCFA.</p>
 </div>
 <label for="depositAmount" id="depositAmountLabel">Montant du dépôt</label>
 <input id="depositAmount" type="number" min="1" step="any" inputmode="decimal" placeholder="Entrez le montant">
@@ -916,38 +920,83 @@ async function submitWithdrawal() {
   }
       }
   
-function updateDepositInfo(){
-const currency=currentUser&&currentUser.currency;
-
-const minimums={
-XOF:3000,
-XAF:3000,
-NGN:6802,
-GHS:59.45,
-GNF:44517
+const DEPOSIT_MINIMUMS = {
+  XOF: 3000,
+  XAF: 3000,
+  NGN: 6802,
+  GHS: 59.45,
+  GNF: 44517
 };
 
-const minimum=minimums[currency];
+function updateDepositCurrencyInfo(currency){
+  const minimum = DEPOSIT_MINIMUMS[currency];
 
-if(!minimum){
-$("depositMinimum").textContent="Devise non prise en charge";
-$("depositCountryInfo").textContent="Veuillez contacter le support.";
-return;
+  if(!minimum){
+    $("depositMinimum").textContent="Sélectionnez un pays pris en charge.";
+    $("depositCountryInfo").textContent="Choisissez votre pays dans la liste.";
+    $("depositAmount").removeAttribute("min");
+    $("depositAmount").placeholder="Entrez le montant";
+    $("depositAmountLabel").textContent="Montant du dépôt";
+    return;
+  }
+
+  $("depositMinimum").textContent =
+    "Dépôt minimum : "+minimum.toLocaleString("fr-FR")+" "+currency;
+  $("depositCountryInfo").textContent =
+    "Paiement dans votre monnaie locale. Votre Solde Fortune reste en FCFA.";
+  $("depositAmount").min=minimum;
+  $("depositAmount").placeholder="Minimum : "+minimum+" "+currency;
+  $("depositAmountLabel").textContent="Montant du dépôt ("+currency+")";
 }
 
-$("depositMinimum").textContent=
-"Dépôt minimum : "+minimum.toLocaleString("fr-FR")+" "+currency;
+async function updateDepositInfo(){
+  const select=$("depositCountry");
+  select.innerHTML='<option value="">Chargement des pays disponibles...</option>';
 
-$("depositCountryInfo").textContent=
-"Paiement dans votre monnaie locale. Votre Solde Fortune reste en FCFA.";
+  try{
+    const d=await api("/api/payments/countries");
+    const countries=(d.countries||[]).filter(c =>
+      c.is_active===true && DEPOSIT_MINIMUMS[c.default_currency]
+    );
 
-$("depositAmount").min=minimum;
-$("depositAmount").placeholder="Minimum : "+minimum+" "+currency;
-$("depositAmountLabel").textContent="Montant du dépôt ("+currency+")";
+    select.innerHTML='<option value="">Choisissez votre pays</option>';
+
+    countries.forEach(c=>{
+      const option=document.createElement("option");
+      option.value=c.iso_code;
+      option.textContent=(c.name||c.country_name||c.iso_code)+
+        " — "+c.default_currency;
+      select.appendChild(option);
+    });
+
+    const savedCountry=String(currentUser&&currentUser.countryCode||"").toUpperCase();
+    if(savedCountry && countries.some(c=>c.iso_code===savedCountry)){
+      select.value=savedCountry;
+      const selected=countries.find(c=>c.iso_code===savedCountry);
+      updateDepositCurrencyInfo(selected.default_currency);
+    }else{
+      updateDepositCurrencyInfo("");
+    }
+
+    select.onchange=()=>{
+      const selected=countries.find(c=>c.iso_code===select.value);
+      updateDepositCurrencyInfo(selected?selected.default_currency:"");
+    };
+  }catch(error){
+    select.innerHTML='<option value="">Pays indisponibles</option>';
+    $("depositMinimum").textContent="Impossible de charger les devises.";
+    $("depositCountryInfo").textContent=error.message;
   }
+}
 async function beginDeposit(){
 const button=$("startDeposit");
 const amount=Number($("depositAmount").value);
+const country=$("depositCountry").value;
+
+if(!country){
+showDepositMessage("Veuillez sélectionner votre pays de paiement.");
+return;
+}
 
 if(!Number.isFinite(amount)||amount<=0){
 showDepositMessage("Veuillez entrer un montant valide dans votre monnaie locale.");
@@ -960,7 +1009,7 @@ showDepositMessage("Préparation du paiement SASPAY...");
 try{
 const d=await api("/api/payments/deposit",{
 method:"POST",
-body:JSON.stringify({amount})
+body:JSON.stringify({amount,country})
 });
 
 if(!d.checkoutUrl||!d.paymentId){
@@ -968,6 +1017,8 @@ throw new Error("Lien de paiement SASPAY invalide.");
 }
 
 currentDepositId=d.paymentId;
+if(d.countryCode) currentUser.countryCode=d.countryCode;
+if(d.currency) currentUser.currency=d.currency;
 sessionStorage.setItem("wincash_deposit_payment_id",currentDepositId);
 window.location.href=d.checkoutUrl;
 
