@@ -257,6 +257,10 @@ async function initializeDatabase() {
     ALTER TABLE users
     ADD COLUMN IF NOT EXISTS referral_code VARCHAR(30);
 
+    ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS country_code VARCHAR(2),
+    ADD COLUMN IF NOT EXISTS currency VARCHAR(3);
+
 
 
     ALTER TABLE users
