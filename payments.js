@@ -335,7 +335,7 @@ if (previousPayment && previousPayment.status === "pending") {
 
   if (
     ["EXPIRED", "CANCELLED", "FAILED"].includes(checkoutStatus) ||
-    ["FAILED", "CANCELLED"].includes(transactionStatus)
+    ["EXPIRED", "FAILED", "CANCELLED"].includes(transactionStatus)
   ) {
     await pool.query(
       `UPDATE activation_payments
