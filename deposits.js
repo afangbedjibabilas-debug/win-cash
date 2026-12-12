@@ -300,6 +300,7 @@ module.exports = function installDeposits(
     requireAuth,
     async (req, res) => {
       let depositId = null;
+      let alreadyPaidReference = null;
 
       try {
         await ensureDepositSchema(pool);
@@ -422,39 +423,83 @@ module.exports = function installDeposits(
           );
 
           const pendingResult = await client.query(
-            `SELECT provider_reference, checkout_url
+            `SELECT id, provider_reference, checkout_url
              FROM deposits
              WHERE user_id = $1
                AND status = 'pending'
              ORDER BY created_at DESC
-             LIMIT 1`,
+             LIMIT 1
+             FOR UPDATE`,
             [user.id]
           );
 
           const pending = pendingResult.rows[0];
 
           if (pending) {
-            await client.query("COMMIT");
+            if (!pending.provider_reference) {
+              await client.query("COMMIT");
+              return res.status(409).json({
+                error:
+                  "Une demande de dépôt est déjà en cours de création. Réessaie dans quelques instants."
+              });
+            }
+
+            // Ne jamais réutiliser un lien SASPAY sans vérifier sa session.
+            const sessionStatus = await sasPayRequest(
+              `/checkout-sessions/${encodeURIComponent(pending.provider_reference)}/status/`,
+              { method: "GET" }
+            );
+
+            const checkoutStatus = String(
+              sessionStatus.status || ""
+            ).toUpperCase();
+            const transactionStatus = String(
+              sessionStatus.transaction_status || ""
+            ).toUpperCase();
 
             if (
-              pending.provider_reference &&
+              checkoutStatus === "PAID" ||
+              transactionStatus === "SUCCESS"
+            ) {
+              alreadyPaidReference = pending.provider_reference;
+              await client.query("COMMIT");
+            } else if (
+              checkoutStatus === "PENDING" &&
               pending.checkout_url
             ) {
+              await client.query("COMMIT");
               return res.json({
                 ok: true,
                 checkoutUrl: pending.checkout_url,
                 paymentId: pending.provider_reference,
-                message: "Reprends ton dépôt en attente."
+                message: "Cette session SASPAY est toujours valide. Reprends ton dépôt."
+              });
+            } else if (
+              ["EXPIRED", "CANCELLED", "FAILED"].includes(checkoutStatus) ||
+              ["EXPIRED", "CANCELLED", "FAILED"].includes(transactionStatus)
+            ) {
+              const terminalStatus =
+                checkoutStatus === "CANCELLED" || transactionStatus === "CANCELLED"
+                  ? "cancelled"
+                  : "failed";
+
+              await client.query(
+                `UPDATE deposits
+                 SET status = $1
+                 WHERE id = $2
+                   AND status = 'pending'`,
+                [terminalStatus, pending.id]
+              );
+            } else {
+              await client.query("COMMIT");
+              return res.status(409).json({
+                error:
+                  "Le statut de l'ancienne session SASPAY n'est pas confirmé. Aucun nouveau paiement n'a été créé pour éviter un double paiement. Réessaie ou contacte l'administration."
               });
             }
-
-            return res.status(409).json({
-              error:
-                "Une demande de dépôt est déjà en cours. Réessaie dans un instant."
-            });
           }
 
-          
+          if (!alreadyPaidReference) {
           const inserted = await client.query(
             `INSERT INTO deposits
                (user_id, country_code, currency,
@@ -476,11 +521,41 @@ module.exports = function installDeposits(
           depositId = inserted.rows[0].id;
 
           await client.query("COMMIT");
+          }
         } catch (error) {
           await client.query("ROLLBACK");
           throw error;
         } finally {
           client.release();
+        }
+
+        if (alreadyPaidReference) {
+          const verified = await sasPayRequest(
+            `/payments/${encodeURIComponent(alreadyPaidReference)}/verify/`,
+            { method: "GET" }
+          );
+
+          const outcome = await verifyAndCreditDeposit(
+            pool,
+            user.id,
+            alreadyPaidReference,
+            verified
+          );
+
+          if (outcome.status === "SUCCESS" && outcome.credited) {
+            return res.json({
+              ok: true,
+              status: "SUCCESS",
+              credited: true,
+              balanceXof: outcome.balanceXof,
+              message: "Ton dépôt précédent a été confirmé et ton portefeuille a été mis à jour."
+            });
+          }
+
+          return res.status(409).json({
+            error:
+              "SASPAY indique que cette session a déjà été traitée. La confirmation du paiement est en cours ; aucun nouveau paiement n'a été créé."
+          });
         }
 
         const checkout = await sasPayRequest(
